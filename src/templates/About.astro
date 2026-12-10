@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import DataStrip from '../components/DataStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Pending from '../components/Pending.astro';
+import { url, productKeys, company, type Lang } from '../i18n/site';
+import { ph } from '../i18n/photos';
+import { products } from '../i18n/products';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const c = es ? {
+  title: 'Sobre Stretch: fabricantes desde Braga',
+  description: 'Stretch fabrica tiendas beduinas de PVC elástico y sistemas modulares de bambú en Braga. Montaje propio en toda la península ibérica y Europa.',
+  h1: 'Sobre Stretch',
+  lead: 'Stretch Organic Structures es una empresa especializada en sistemas modulares de bambú. Los diseñamos, fabricamos, vendemos, alquilamos y montamos, y completamos los espacios con decoración textil tensada y luminarias.',
+  strip: [
+    { label: 'Fábrica', value: company.factory },
+    { label: 'Oficina', value: 'Seixal, zona de Lisboa' },
+    { label: 'Montaje de eventos', value: 'Desde 1997' },
+    { label: 'Modalidad', value: 'Venta o alquiler' },
+  ],
+  founderTitle: 'El fundador',
+  founder: ['Detrás de Stretch hay casi tres décadas montando eventos. Henrique Nano, creativo en el mundo de las estructuras, se dedica desde 1997 a la parte estructural de los eventos: todo lo que se levanta en un recinto para que el evento funcione. Sigue implicado en cada montaje.', 'Ha participado en eventos de todo tipo, desde festivales hasta fiestas mayores de ciudades, como las Festas do Povo de Campo Maior, y ferias. Ha fundado empresas como Eurodome y Glamping Revolution, y ha trabajado como field manager en Boom Festival y ZNA Gathering. Conoce desde dentro lo que necesita un festival, una fiesta o una terraza, y esa experiencia está detrás de cada estructura de Stretch.'],
+  whoTitle: 'Quiénes somos',
+  who: [
+    'Somos un equipo que trabaja con bambú y tejido tensado. Los proyectos se preparan desde la oficina de Seixal, en la zona de Lisboa; se fabrican en nuestra fábrica de Braga, en el norte de Portugal; y los monta nuestro propio equipo.',
+    'Trabajamos mucho en toda la península ibérica, en España y Portugal, y también en el resto de Europa: eventos, hostelería, espacios públicos y proyectos a medida.',
+  ],
+  howTitle: 'Cómo trabajamos',
+  how: [
+    ['Diseño', 'Cada estructura parte del lugar y del uso. Medimos, proponemos y, cuando hace falta, modelamos la estructura en 3D.'],
+    ['Fabricación', 'En Braga fabricamos las tiendas beduinas Stretch de PVC elástico, las estructuras de bambú y los conectores metálicos de alta resistencia que las unen: un sistema nuevo, innovador y pionero, novedad a nivel mundial, que permite construir en bambú de forma segura y modular.'],
+    ['Montaje', 'El montaje lo hace nuestro equipo, desde la estructura hasta el tensado del tejido y la iluminación.'],
+  ],
+  linesTitle: 'Lo que hacemos',
+  pending: 'Para completar esta página: fotos del equipo y de la fábrica de Braga.',
+  ctaTitle: 'Cuéntanos tu proyecto',
+  ctaText: 'Te respondemos con una propuesta y un presupuesto, sin compromiso.',
+} : {
+  title: 'Η Stretch: κατασκευαστές από τη Μπράγκα',
+  description: 'Η Stretch κατασκευάζει βεδουίνικες σκηνές από ελαστικό PVC και αρθρωτά συστήματα μπαμπού στη Μπράγκα της Πορτογαλίας και τα τοποθετεί στην Ελλάδα και σε όλη την Ευρώπη.',
+  h1: 'Η Stretch',
+  lead: 'Η Stretch Organic Structures ειδικεύεται στις βεδουίνικες σκηνές από ελαστικό PVC και στα αρθρωτά συστήματα μπαμπού. Τα σχεδιάζουμε, τα κατασκευάζουμε, τα πουλάμε, τα ενοικιάζουμε και τα τοποθετούμε, και ολοκληρώνουμε τους χώρους με διακόσμηση με τεντωμένο ύφασμα και φωτιστικά.',
+  strip: [
+    { label: 'Εργοστάσιο', value: company.factory },
+    { label: 'Γραφείο', value: 'Σεϊσάλ, περιοχή Λισαβόνας' },
+    { label: 'Στήσιμο εκδηλώσεων', value: 'Από το 1997' },
+    { label: 'Επιλογές', value: 'Αγορά ή ενοικίαση' },
+  ],
+  founderTitle: 'Ο ιδρυτής',
+  founder: ['Πίσω από τη Stretch υπάρχουν σχεδόν τρεις δεκαετίες στησίματος εκδηλώσεων. Ο Henrique Nano, δημιουργικός άνθρωπος στον κόσμο των κατασκευών, ασχολείται με το κατασκευαστικό κομμάτι των εκδηλώσεων από το 1997: με ό,τι στήνεται σε έναν χώρο για να γίνει η εκδήλωση. Συμμετέχει ακόμα σε κάθε στήσιμο.', 'Έχει συμμετάσχει σε κάθε είδους εκδήλωση, από φεστιβάλ μέχρι μεγάλες γιορτές πόλεων, όπως οι Festas do Povo στο Campo Maior, και εκθέσεις. Έχει ιδρύσει εταιρείες όπως η Eurodome και η Glamping Revolution και έχει εργαστεί ως field manager στο Boom Festival και στο ZNA Gathering. Ξέρει από μέσα τι χρειάζεται ένα φεστιβάλ, μια γιορτή ή μια βεράντα, και αυτή η εμπειρία βρίσκεται πίσω από κάθε κατασκευή της Stretch.'],
+  whoTitle: 'Ποιοι είμαστε',
+  who: [
+    'Είμαστε μια ομάδα που δουλεύει με το μπαμπού και το τεντωμένο ύφασμα. Τα έργα ετοιμάζονται στο γραφείο μας στο Σεϊσάλ, στην περιοχή της Λισαβόνας· κατασκευάζονται στο εργοστάσιό μας στη Μπράγκα, στη βόρεια Πορτογαλία· και τα στήνει η δική μας ομάδα.',
+    'Δουλεύουμε στην Ελλάδα και σε όλη την Ευρώπη: εκδηλώσεις, εστίαση, δημόσιοι χώροι και έργα κατά παραγγελία.',
+  ],
+  howTitle: 'Πώς δουλεύουμε',
+  how: [
+    ['Σχεδιασμός', 'Κάθε κατασκευή ξεκινά από τον χώρο και τη χρήση του. Μετράμε, προτείνουμε και, όπου χρειάζεται, σχεδιάζουμε την κατασκευή σε 3D.'],
+    ['Κατασκευή', 'Στη Μπράγκα κατασκευάζουμε τις βεδουίνικες σκηνές Stretch από ελαστικό PVC, τις κατασκευές από μπαμπού και τους μεταλλικούς συνδέσμους υψηλής αντοχής που τις ενώνουν: ένα νέο, καινοτόμο και πρωτοποριακό σύστημα, μια παγκόσμια καινοτομία, για ασφαλή, αρθρωτή κατασκευή με μπαμπού.'],
+    ['Τοποθέτηση', 'Η δική μας ομάδα τα στήνει όλα, από τον σκελετό μέχρι το τέντωμα του υφάσματος και τον φωτισμό.'],
+  ],
+  linesTitle: 'Τι κατασκευάζουμε',
+  pending: 'Για να ολοκληρωθεί αυτή η σελίδα: φωτογραφίες της ομάδας και του εργοστασίου στη Μπράγκα.',
+  ctaTitle: 'Πείτε μας για το έργο σας',
+  ctaText: 'Θα σας απαντήσουμε με πρόταση και προσφορά, χωρίς δέσμευση.',
+};
+const howImgs = ['conectoresTaller', 'conectores', 'conoMontaje'] as const;
+---
+<Base lang={lang} page="about" title={c.title} description={c.description} waTopic={es ? 'un proyecto' : 'ένα έργο'} crumbs={[[c.h1, url('about', lang)]]}>
+  <section class="a-head">
+    <div class="wrap a-head__grid">
+      <div>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+      </div>
+      <Photo {...ph('canas', lang)} ratio="4 / 5" lang={lang} eager sizes="(max-width: 900px) 100vw, 40vw" />
+    </div>
+  </section>
+  <div class="wrap"><DataStrip items={c.strip} /></div>
+
+  <section class="section">
+    <div class="wrap founder">
+      <figure class="founder__img"><Photo {...ph('fundador', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 60vw, 300px" /><figcaption class="mono">Henrique Nano</figcaption></figure>
+      <div class="founder__text">
+        <p class="mono">{c.founderTitle}</p>
+        <h2>Henrique Nano</h2>
+        {c.founder.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap who">
+      <h2>{c.whoTitle}</h2>
+      <div class="who__body">{c.who.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">01</span><h2>{c.howTitle}</h2></div>
+      <ol class="how">
+        {c.how.map(([h, p], i) => (
+          <li>
+            <Photo {...ph(howImgs[i], lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 33vw" />
+            <span class="mono">0{i + 1}</span>
+            <h3>{h}</h3>
+            <p>{p}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="extra"><Photo {...ph('cuboMontaje', lang)} ratio="16 / 7" lang={lang} sizes="100vw" position="center 45%" /></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">02</span><h2>{c.linesTitle}</h2></div>
+      <ul class="lines">
+        {productKeys.map((k) => <li><a href={url(k, lang)}><strong>{products[k][lang].h1}</strong><span>{products[k][lang].lead}</span><span aria-hidden="true">→</span></a></li>)}
+      </ul>
+      <div class="pend"><Pending text={c.pending} /></div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} topic={es ? 'un proyecto' : 'ένα έργο'} />
+</Base>
+
+<style>
+  .a-head { padding: var(--s3) 0 var(--s4); }
+  .a-head__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s5); align-items: end; }
+  .a-head__grid > div { display: grid; gap: var(--s3); }
+  @media (max-width: 900px) { .a-head__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .founder { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: var(--s5); align-items: center; }
+  .founder__img { margin: 0; display: grid; gap: 8px; }
+  .founder__img figcaption { font-size: 12px; color: var(--texto-2); }
+  .founder__text { display: grid; gap: var(--s2); }
+  .founder__text p:not(.mono) { font-size: 19px; color: var(--texto-2); }
+  @media (max-width: 900px) { .founder { grid-template-columns: 1fr; } .founder__img { max-width: 320px; } }
+  .who { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s5); }
+  .who__body { display: grid; gap: var(--s2); font-size: 19px; color: var(--texto-2); }
+  @media (max-width: 900px) { .who { grid-template-columns: 1fr; gap: var(--s3); } }
+  .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .how li { display: grid; gap: 10px; align-content: start; }
+  .how .mono { margin-top: 8px; }
+  .how p { color: var(--texto-2); font-size: 16px; }
+  @media (max-width: 900px) { .how { grid-template-columns: 1fr; } }
+  .extra { margin-top: var(--s4); }
+  .lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--negro); }
+  .lines a { display: grid; grid-template-columns: 260px 1fr auto; gap: var(--s3); padding: 20px 0; border-bottom: 1px solid var(--linea); text-decoration: none; align-items: baseline; }
+  .lines a:hover strong { color: var(--bambu); }
+  .lines strong { font-weight: 500; font-size: 20px; }
+  .lines span { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 700px) { .lines a { grid-template-columns: 1fr; gap: 6px; } }
+  .pend { margin-top: var(--s4); }
+</style>

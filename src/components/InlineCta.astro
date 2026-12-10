@@ -1,0 +1,16 @@
+---
+// CTA contextual entre secciones: una frase y dos salidas.
+import CtaRow from './CtaRow.astro';
+import { type Lang } from '../i18n/site';
+interface Props { lang: Lang; text: string; button: string; topic?: string; product?: string; mode?: string }
+const { lang, text, button, topic, product, mode } = Astro.props;
+---
+<div class="wrap"><div class="icta">
+  <p>{text}</p>
+  <CtaRow lang={lang} product={product} topic={topic} mode={mode} button={button} />
+</div></div>
+
+<style>
+  .icta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding-top: var(--s4); padding-bottom: var(--s4); border-top: 1px solid var(--negro); }
+  .icta p { font-size: 20px; max-width: 640px; }
+</style>

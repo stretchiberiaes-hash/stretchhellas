@@ -1,0 +1,316 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import DataStrip from '../components/DataStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import CtaRow from '../components/CtaRow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { url, quoteUrl, waLink, ui, type Lang } from '../i18n/site';
+import { ph } from '../i18n/photos';
+import { projects } from '../i18n/projects';
+import { products } from '../i18n/products';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const es = lang === 'es';
+const B = products.bamboo[lang], L = products.lycra[lang], D = products.decor[lang], T = products.tents[lang];
+
+const c = es ? {
+  title: 'Stretch | Tiendas beduinas y sistemas modulares de bambú',
+  description: 'Fabricantes de tiendas beduinas Stretch de PVC elástico y de un sistema modular de bambú pionero. Decoración a gran escala y luminarias. Venta y alquiler.',
+  eyebrow: 'Stretch · Estiramos tu evento a otro nivel',
+  h1: 'Fabricantes de tiendas beduinas Stretch, en PVC elástico.',
+  lead: 'Tiendas que no se manchan con facilidad, no cogen moho, con protección UV, ignífugas y con garantía. Las fabricamos nosotros, a medida o para alquilar, y las montamos con nuestro equipo.',
+  heroBtn2: 'Ver las tiendas beduinas',
+  introTitle: 'Stretch significa estirar',
+  intro: 'Y es lo que hacemos: estiramos el PVC, el tejido y el bambú hasta convertirlos en espacios, y llevamos cada evento un poco más lejos. Fabricamos tiendas beduinas Stretch y un sistema modular de bambú nuevo y pionero. Los diseñamos, los fabricamos en Braga (Portugal) y los montamos con nuestro equipo, y completamos los espacios con decoración a gran escala y luminarias.',
+  strip: [
+    { label: 'Fabricantes de', value: 'Tiendas beduinas Stretch' },
+    { label: 'Sistema modular', value: 'Bambú, nuevo y pionero' },
+    { label: 'Fabricación', value: 'Braga, Portugal' },
+    { label: 'Modalidad', value: 'Venta o alquiler' },
+  ],
+  tentEyebrow: 'Fabricantes',
+  tentPoints: ['No se manchan con facilidad y no cogen moho', 'Alta resistencia y protección UV', 'Ignífugas', 'Con garantía', 'Sombra para las olas de calor, con sistema de refrigeración opcional por agua nebulizada'],
+  tentBtn: 'Conocer las tiendas beduinas',
+  mainEyebrow: 'Sistema nuevo, innovador y pionero',
+  mainPoints: ['Un sistema nuevo, innovador y pionero: una novedad a nivel mundial', 'Conectores metálicos de alta resistencia, con soluciones para cada necesidad', 'Sustituye a los antiguos sistemas modulares de truss de aluminio', 'Módulos que encajan entre sí, diseño en 3D y montaje por nuestro equipo'],
+  mainBtn: 'Conocer los sistemas modulares',
+  solTitle: 'Cubiertas, ventilación y refrigeración',
+  solLead: 'Cada sistema modular se completa según lo que necesite el espacio.',
+  sol: [
+    ['Cubiertas pintadas', 'El PVC stretch se pinta a medida y convierte la cubierta en decoración.', 'cubiertas'],
+    ['Cubiertas de PVC stretch', 'Flexible e impermeable sobre la estructura modular: sombra amplia para terrazas, festivales y escenarios.', 'cubiertas'],
+    ['Luminarias con refrigeración', 'Estructuras de bambú con luz, ventilación y refrigeración por agua nebulizada para refrescar terrazas y eventos.', 'climatizacion'],
+  ],
+  decoEyebrow: 'Decoración a gran escala',
+  decoBtn: 'Ver sombra y decoración textil',
+  lampBtn: 'Ver luminarias',
+  projTitle: 'Proyectos',
+  projLead: 'Montajes reales de Stretch. Cada ficha reúne las fotos de una misma instalación.',
+  projLink: 'Ver todos los proyectos',
+  coTitle: 'La empresa',
+  coText: 'Nuestro fundador, Henrique Nano, monta eventos desde 1997: festivales, fiestas mayores de ciudades y ferias. Sigue implicado en cada montaje, y esa experiencia está en cada estructura. Diseñamos a partir del lugar y del uso. En Braga fabricamos las tiendas, las estructuras y los conectores, y nuestro equipo lo monta, sea una terraza, una calle, un pabellón o un recinto de festival. Trabajamos en toda la península ibérica y en el resto de Europa.',
+  coLink: 'Sobre Stretch',
+  ctaTitle: 'Llevemos tu evento a otro nivel',
+  ctaText: 'Cuéntanos qué espacio quieres cubrir o qué evento preparas. Te respondemos con una propuesta y un presupuesto, sin compromiso. Por WhatsApp o con el formulario.',
+} : {
+  title: 'Stretch | Βεδουίνικες σκηνές και αρθρωτά συστήματα μπαμπού',
+  description: 'Κατασκευαστές βεδουίνικων σκηνών Stretch από ελαστικό PVC και ενός πρωτοποριακού αρθρωτού συστήματος μπαμπού. Διακόσμηση μεγάλης κλίμακας και φωτιστικά. Πώληση και ενοικίαση.',
+  eyebrow: 'Stretch · Πάμε την εκδήλωσή σας ένα βήμα παραπέρα',
+  h1: 'Κατασκευαστές βεδουίνικων σκηνών Stretch, από ελαστικό PVC.',
+  lead: 'Σκηνές που δεν λερώνονται εύκολα, δεν πιάνουν μούχλα, με προστασία UV, βραδύκαυστες και με εγγύηση. Τις κατασκευάζουμε εμείς, κατά παραγγελία ή για ενοικίαση, και τις στήνουμε με τη δική μας ομάδα.',
+  heroBtn2: 'Δείτε τις βεδουίνικες σκηνές',
+  introTitle: 'Stretch σημαίνει τεντώνω',
+  intro: 'Και αυτό κάνουμε: τεντώνουμε το PVC, το ύφασμα και το μπαμπού μέχρι να γίνουν χώροι, και πάμε κάθε εκδήλωση λίγο πιο μακριά. Κατασκευάζουμε βεδουίνικες σκηνές Stretch και ένα νέο, πρωτοποριακό αρθρωτό σύστημα μπαμπού. Τα σχεδιάζουμε, τα κατασκευάζουμε στη Μπράγκα (Πορτογαλία) και τα στήνουμε με τη δική μας ομάδα, και ολοκληρώνουμε τους χώρους με διακόσμηση μεγάλης κλίμακας και φωτιστικά.',
+  strip: [
+    { label: 'Κατασκευαστές', value: 'Βεδουίνικες σκηνές Stretch' },
+    { label: 'Αρθρωτό σύστημα', value: 'Μπαμπού, νέο και πρωτοποριακό' },
+    { label: 'Κατασκευή', value: 'Μπράγκα, Πορτογαλία' },
+    { label: 'Επιλογές', value: 'Αγορά ή ενοικίαση' },
+  ],
+  tentEyebrow: 'Κατασκευαστές',
+  tentPoints: ['Δεν λερώνονται εύκολα και δεν πιάνουν μούχλα', 'Υψηλή αντοχή και προστασία UV', 'Βραδύκαυστες', 'Με εγγύηση', 'Σκιά για τους καύσωνες, με προαιρετικό σύστημα ψύξης με νεφελοποιημένο νερό'],
+  tentBtn: 'Γνωρίστε τις βεδουίνικες σκηνές',
+  mainEyebrow: 'Νέο, καινοτόμο και πρωτοποριακό σύστημα',
+  mainPoints: ['Ένα νέο, καινοτόμο και πρωτοποριακό σύστημα: μια παγκόσμια καινοτομία', 'Μεταλλικοί σύνδεσμοι υψηλής αντοχής, με λύσεις για κάθε ανάγκη', 'Αντικαθιστά τα παλιά αρθρωτά συστήματα truss αλουμινίου', 'Ενότητες που ταιριάζουν μεταξύ τους, σχεδιασμός σε 3D και τοποθέτηση από τη δική μας ομάδα'],
+  mainBtn: 'Γνωρίστε τα αρθρωτά συστήματα',
+  solTitle: 'Καλύμματα, αερισμός και ψύξη',
+  solLead: 'Κάθε αρθρωτό σύστημα συμπληρώνεται ανάλογα με το τι χρειάζεται ο χώρος.',
+  sol: [
+    ['Ζωγραφισμένα καλύμματα', 'Το ελαστικό PVC ζωγραφίζεται κατά παραγγελία και κάνει το κάλυμμα διακόσμηση.', 'cubiertas'],
+    ['Καλύμματα από ελαστικό PVC', 'Εύκαμπτο και αδιάβροχο πάνω στην αρθρωτή κατασκευή: πλατιά σκιά για βεράντες, φεστιβάλ και σκηνές.', 'cubiertas'],
+    ['Φωτιστικά με ψύξη', 'Κατασκευές από μπαμπού με φως, αερισμό και ψύξη με νεφελοποιημένο νερό για να δροσίζονται βεράντες και εκδηλώσεις.', 'climatizacion'],
+  ],
+  decoEyebrow: 'Διακόσμηση μεγάλης κλίμακας',
+  decoBtn: 'Δείτε σκιά και υφασμάτινη διακόσμηση',
+  lampBtn: 'Δείτε τα φωτιστικά',
+  projTitle: 'Έργα',
+  projLead: 'Πραγματικές εγκαταστάσεις της Stretch. Κάθε σελίδα συγκεντρώνει τις φωτογραφίες μίας εγκατάστασης.',
+  projLink: 'Δείτε όλα τα έργα',
+  coTitle: 'Η εταιρεία',
+  coText: 'Ο ιδρυτής μας, Henrique Nano, στήνει εκδηλώσεις από το 1997: φεστιβάλ, γιορτές πόλεων και εκθέσεις. Συμμετέχει ακόμα σε κάθε στήσιμο, και αυτή η εμπειρία βρίσκεται σε κάθε κατασκευή. Σχεδιάζουμε με βάση τον χώρο και τη χρήση. Στη Μπράγκα κατασκευάζουμε τις σκηνές, τις κατασκευές και τους συνδέσμους, και η ομάδα μας τα στήνει, είτε πρόκειται για βεράντα, δρόμο, περίπτερο ή χώρο φεστιβάλ. Δουλεύουμε στην Ελλάδα και σε όλη την Ευρώπη.',
+  coLink: 'Η Stretch',
+  ctaTitle: 'Ας πάμε την εκδήλωσή σας ένα βήμα παραπέρα',
+  ctaText: 'Πείτε μας ποιον χώρο θέλετε να καλύψετε ή ποια εκδήλωση ετοιμάζετε. Θα σας απαντήσουμε με πρόταση και προσφορά, χωρίς δέσμευση. Μέσω WhatsApp ή με τη φόρμα.',
+};
+const solImg = [{ k: 'plazaMediodia', pos: 'center' }, { k: 'lona2', pos: 'center' }, { k: 'ventilacion', pos: 'center 25%' }] as const;
+const featured = ['plaza-lonas-pintadas-bambu', 'cubos-bambu-zona-lounge', 'terraza-pabellon-bambu-tipi', 'estructura-bambu-cono-textil', 'calle-velas-amarillas-rosas-azules', 'terraza-lycras-forma-flor']
+  .map((s) => projects.find((p) => p.slug.es === s)!).filter(Boolean);
+---
+<Base lang={lang} page="home" title={c.title} description={c.description} waTopic={T.waTopic} product={T.formValue}>
+  <!-- 1. Imagen principal -->
+  <section class="hero">
+    <div class="hero__img"><Photo {...ph('tbJardin', lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" position="center 35%" /></div>
+    <div class="wrap hero__panelwrap">
+      <div class="hero__panel">
+        <p class="mono">{c.eyebrow}</p>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <CtaRow lang={lang} product={T.formValue} topic={T.waTopic} />
+        <a class="link-arrow" href={url('tents', lang)}>{c.heroBtn2} →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Presentación -->
+  <section class="intro">
+    <div class="wrap intro__grid">
+      <h2>{c.introTitle}</h2>
+      <div>
+        <p class="intro__text">{c.intro}</p>
+        <DataStrip items={c.strip} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Tiendas beduinas Stretch -->
+  <section class="tent">
+    <div class="wrap tent__grid">
+      <div class="tent__text">
+        <p class="mono">01 · {c.tentEyebrow}</p>
+        <h2><a href={url('tents', lang)}>{T.h1}</a></h2>
+        <p class="tent__lead">{T.lead}</p>
+        <ul>{c.tentPoints.map((m) => <li>{m}</li>)}</ul>
+        <CtaRow lang={lang} product={T.formValue} topic={T.waTopic} />
+        <a class="link-arrow" href={url('tents', lang)}>{c.tentBtn} →</a>
+      </div>
+      <a class="tent__img" href={url('tents', lang)}><Photo {...ph('tbMar', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 55vw" /></a>
+    </div>
+    <div class="wrap hstrip">{(['tbMesas', 'tbChill', 'tbPalacio', 'tbBlanca'] as const).map((k) => <a href={url('tents', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
+  </section>
+
+  <!-- 4. Módulo: sistemas modulares de bambú -->
+  <section class="main">
+    <div class="wrap main__grid">
+      <div class="main__imgs">
+        <Photo {...ph('pabellon', lang)} ratio="3 / 4" lang={lang} class="tall" sizes="(max-width: 900px) 100vw, 30vw" />
+        <Photo {...ph('canasBases', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" />
+        <figure class="main__render"><Photo {...ph('modular1', lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 900px) 50vw, 22vw" /><figcaption class="mono">{es ? 'Modelo en 3D' : 'Μοντέλο 3D'}</figcaption></figure>
+      </div>
+      <div class="main__text">
+        <p class="mono">02 · {c.mainEyebrow}</p>
+        <h2><a href={url('bamboo', lang)}>{B.h1}</a></h2>
+        <p class="main__lead">{B.lead}</p>
+        <ul>{c.mainPoints.map((m) => <li>{m}</li>)}</ul>
+        <CtaRow lang={lang} product={B.formValue} topic={B.waTopic} tone="light" />
+        <a class="link-arrow light" href={url('bamboo', lang)}>{c.mainBtn} →</a>
+      </div>
+    </div>
+    <div class="wrap hstrip">{(['lona1', 'cuboMontaje', 'pabellon2', 'conectoresPila'] as const).map((k) => <a href={url('bamboo', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
+  </section>
+
+  <!-- 4. Cubiertas, ventilación y refrigeración -->
+  <section class="section sol">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">03</span><div><h2>{c.solTitle}</h2><p class="lead sub">{c.solLead}</p></div></div>
+      <ul class="sol__list">
+        {c.sol.map(([h, p, a], i) => <li><a href={`${url('bamboo', lang)}#${a}`}><figure class="sol__fig"><Photo {...ph(solImg[i].k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 1000px) 50vw, 25vw" position={solImg[i].pos} />{solImg[i].k === 'modular2' && <figcaption class="mono">{es ? 'Modelo en 3D' : 'Μοντέλο 3D'}</figcaption>}</figure><h3>{h}</h3><p>{p}</p><span class="link-arrow">{es ? 'Ver' : 'Δείτε'} →</span></a></li>)}
+      </ul>
+      <div class="sol__cta"><CtaRow lang={lang} product={B.formValue} topic={B.waTopic} button={es ? 'Consultar una solución' : 'Ρωτήστε για μια λύση'} /></div>
+    </div>
+  </section>
+
+  <!-- 5. Decoración textil tensada -->
+  <section class="deco">
+    <div class="wrap deco__grid">
+      <div class="deco__text">
+        <p class="mono">04 · {c.decoEyebrow}</p>
+        <h2><a href={url('lycra', lang)}>{L.h1}</a></h2>
+        <p>{L.lead}</p>
+        <CtaRow lang={lang} product={L.formValue} topic={L.waTopic} />
+        <a class="link-arrow" href={url('lycra', lang)}>{c.decoBtn} →</a>
+      </div>
+      <a class="deco__img" href={url('lycra', lang)}><Photo {...ph('calleColoresCenital', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 58vw" /></a>
+    </div>
+    <div class="wrap hstrip">{(['plazaMediodia', 'girasol', 'lycraSol', 'triangulos'] as const).map((k) => <a href={url('lycra', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
+  </section>
+
+  <!-- 6. Luminarias -->
+  <section class="lamp">
+    <div class:list={['wrap lamp__grid', !products.decor.hero && 'lamp__grid--solo']}>
+      <a class="lamp__img" href={url('decor', lang)}><Photo {...ph('lumFestival', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" position="center 40%" /></a>
+      <div class="lamp__text">
+        <p class="mono">05 · {es ? 'Decoración' : 'Διακόσμηση'}</p>
+        <h2><a href={url('decor', lang)}>{D.h1}</a></h2>
+        <p>{D.lead}</p>
+        <CtaRow lang={lang} product={D.formValue} topic={D.waTopic} tone="light" />
+        <a class="link-arrow light" href={url('decor', lang)}>{c.lampBtn} →</a>
+      </div>
+    </div>
+    <div class="wrap hstrip">{(['lumNoche', 'lumBelem', 'lumFestival2', 'ventilacion'] as const).map((k) => <a href={url('decor', lang)}><Photo {...ph(k, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" /></a>)}</div>
+  </section>
+
+  <!-- 7. Proyectos -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">06</span><div><h2>{c.projTitle}</h2><p class="lead sub">{c.projLead}</p></div></div>
+      <div class="grid-3">{featured.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+      <div class="more"><CtaRow lang={lang} product={B.formValue} topic={B.waTopic} /><a class="link-arrow" href={url('projects', lang)}>{c.projLink} →</a></div>
+    </div>
+  </section>
+
+  <!-- 8. La empresa -->
+  <section class="section co">
+    <div class="wrap co__grid">
+      <div class="co__text">
+        <p class="mono">07</p>
+        <h2>{c.coTitle}</h2>
+        <p>{c.coText}</p>
+        <CtaRow lang={lang} product={B.formValue} topic={B.waTopic} />
+        <a class="link-arrow" href={url('about', lang)}>{c.coLink} →</a>
+      </div>
+      <div class="co__imgs">
+        <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
+        <Photo {...ph('conectoresMarca', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" position="40% center" />
+        <Photo {...ph('conoMontaje', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 33vw, 16vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Presupuesto -->
+  <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} topic={B.waTopic} />
+</Base>
+
+<style>
+  .hero__img :global(.photo) { aspect-ratio: auto !important; height: min(82vh, 56.25vw); }
+  .hero__panelwrap { position: relative; margin-top: -200px; }
+  .hero__panel { background: var(--hueso); max-width: 800px; padding: var(--s4) var(--s4) var(--s3) 0; display: grid; gap: var(--s3); position: relative; }
+  .hero__panel::before { content: ''; position: absolute; top: 0; bottom: 0; right: 100%; width: var(--gutter); background: var(--hueso); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px var(--s3); }
+  @media (max-width: 900px) {
+    .hero__img :global(.photo) { height: 62vw; }
+    .hero__panelwrap { margin-top: 0; }
+    .hero__panel { padding: var(--s4) 0 var(--s2); }
+    .hero__panel::before { display: none; }
+  }
+  .intro { padding: var(--s4) 0 var(--s5); }
+  .intro__grid { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s5); border-top: 1px solid var(--negro); padding-top: var(--s4); }
+  .intro__text { font-size: 21px; line-height: 1.5; margin-bottom: var(--s4); }
+  @media (max-width: 900px) { .intro__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .main { background: var(--negro); color: var(--hueso); padding: var(--s6) 0; }
+  .main .mono { color: #a6b37f; }
+  .main__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--s5); align-items: center; }
+  .main__imgs { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto; gap: var(--s2); }
+  .main__imgs :global(.tall) { grid-row: span 2; height: 100%; aspect-ratio: auto !important; }
+  .main__text { display: grid; gap: var(--s3); justify-items: start; }
+  .main__text h2 { font-size: clamp(32px, 4vw, 52px); }
+  .main__text h2 a { text-decoration: none; }
+  .main__lead { color: var(--piedra); font-size: 19px; }
+  .main ul { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid #3a3a37; }
+  .main li { padding: 12px 0 12px 24px; border-bottom: 1px solid #3a3a37; position: relative; }
+  .main li::before { content: ''; position: absolute; left: 0; top: 23px; width: 12px; height: 1px; background: #a6b37f; }
+  .main .btn { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+  .main .btn:hover { background: #a6b37f; border-color: #a6b37f; }
+  .main .link-arrow, .light { border-color: var(--hueso); color: var(--hueso); }
+  @media (max-width: 900px) { .main__grid { grid-template-columns: 1fr; } }
+  .sub { margin-top: var(--s2); }
+  .sol { background: #f1f0eb; }
+  .sol__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .sol__list a { display: grid; gap: 10px; border-top: 1px solid var(--negro); padding-top: var(--s2); text-decoration: none; height: 100%; align-content: start; }
+  .sol__list h3 { font-size: 20px; }
+  .sol__fig { margin: 0 0 6px; position: relative; background: #fff; }
+  .sol__fig figcaption { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: #555; }
+  .sol__list p { color: var(--texto-2); font-size: 15px; }
+  .sol__list a:hover h3 { color: var(--bambu); }
+  @media (max-width: 1000px) { .sol__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .sol__list { grid-template-columns: 1fr; } }
+  .deco { padding: var(--s6) 0; }
+  .deco__grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--s5); align-items: center; }
+  .deco__text, .lamp__text { display: grid; gap: var(--s3); justify-items: start; }
+  .deco__text h2 a, .lamp__text h2 a { text-decoration: none; }
+  .deco__text > p:not(.mono) { color: var(--texto-2); font-size: 18px; }
+  .lamp { background: #2a1f1a; color: var(--hueso); padding: var(--s6) 0; }
+  .lamp .mono { color: #e0a96d; }
+  .lamp__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s5); align-items: center; }
+  .lamp__img { position: relative; display: block; }
+  .lamp__cap { position: absolute; left: 10px; bottom: 8px; font-size: 11px; color: #fff; background: rgba(0,0,0,.45); padding: 2px 6px; }
+  .lamp__grid--solo { grid-template-columns: minmax(0, 760px); }
+  .lamp__text > p:not(.mono) { color: var(--piedra); font-size: 18px; }
+  .btn--light { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+  .btn--light:hover { background: #e0a96d; border-color: #e0a96d; color: var(--negro); }
+  @media (max-width: 900px) { .deco__grid, .lamp__grid { grid-template-columns: 1fr; } .deco__img { order: -1; } }
+  .hstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin-top: var(--s4); }
+  @media (max-width: 700px) { .hstrip { grid-template-columns: 1fr 1fr; } }
+  .more { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+  .sol__cta { margin-top: var(--s4); }
+  .hero__panel .link-arrow { justify-self: start; }
+  .main__render { margin: 0; position: relative; background: #fff; }
+  .main__render figcaption { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: #555; }
+  .co__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s5); align-items: center; }
+  .co__text { display: grid; gap: var(--s3); justify-items: start; }
+  .co__text > p:not(.mono) { color: var(--texto-2); font-size: 18px; }
+  .co__imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
+  @media (max-width: 900px) { .co__grid { grid-template-columns: 1fr; } }
+  .tent { padding: var(--s6) 0; background: #f1f0eb; }
+  .tent__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--s5); align-items: center; }
+  .tent__text { display: grid; gap: var(--s3); justify-items: start; }
+  .tent__text h2 { font-size: clamp(32px, 4vw, 52px); }
+  .tent__text h2 a { text-decoration: none; }
+  .tent__lead { color: var(--texto-2); font-size: 18px; }
+  .tent ul { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--negro); }
+  .tent li { padding: 11px 0 11px 24px; border-bottom: 1px solid var(--linea); position: relative; }
+  .tent li::before { content: ''; position: absolute; left: 0; top: 22px; width: 12px; height: 1px; background: var(--bambu); }
+  @media (max-width: 900px) { .tent__grid { grid-template-columns: 1fr; } .tent__img { order: -1; } }
+</style>

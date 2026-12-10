@@ -1,0 +1,36 @@
+---
+// Vídeo de YouTube que solo carga el reproductor al pulsar (más rápido y
+// sin cookies de YouTube antes de que el visitante lo pida).
+interface Props { id: string; title: string; lang: 'es' | 'en' }
+const { id, title, lang } = Astro.props;
+const play = lang === 'es' ? 'Ver vídeo' : 'Αναπαραγωγή βίντεο';
+---
+<figure class="yt" data-id={id}>
+  <button type="button" class="yt__btn" aria-label={`${play}: ${title}`}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+    <span class="yt__play mono">{play}</span>
+  </button>
+  <figcaption>{title}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt').forEach((fig) => {
+    fig.querySelector('button')?.addEventListener('click', () => {
+      const id = fig.dataset.id;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.title = fig.querySelector('figcaption')?.textContent ?? '';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      fig.querySelector('button')?.replaceWith(f);
+    });
+  });
+</script>
+
+<style>
+  .yt { margin: 0; display: grid; gap: 8px; }
+  .yt__btn, .yt iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; display: block; position: relative; background: var(--negro); cursor: pointer; }
+  .yt__btn img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+  .yt__play { position: absolute; left: 16px; bottom: 16px; background: var(--hueso); color: var(--negro); padding: 8px 12px; }
+  .yt figcaption { font-size: 14px; color: var(--texto-2); }
+</style>

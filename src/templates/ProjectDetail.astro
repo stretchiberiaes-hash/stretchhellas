@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { url, quoteUrl, waLink, ui, type Lang } from '../i18n/site';
+import { ph, photos } from '../i18n/photos';
+import { projects, projectUrl, type Project } from '../i18n/projects';
+import { products } from '../i18n/products';
+
+interface Props { lang: Lang; p: Project }
+const { lang, p } = Astro.props;
+const es = lang === 'es';
+const t = ui[lang];
+const c = p[lang];
+const main = products[p.category][lang];
+const others = projects.filter((x) => x !== p && x.category === p.category).slice(0, 3);
+const more = others.length ? others : projects.filter((x) => x !== p).slice(0, 3);
+const topic = `${es ? 'una instalación parecida a' : 'μια εγκατάσταση παρόμοια με'} "${c.title}"`;
+const site = Astro.site!.toString().replace(/\/$/, '');
+const cover = photos[p.cover].src;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: c.title,
+  description: c.summary,
+  creator: { '@id': site + '/#org' },
+  about: p.products.map((k) => products[k][lang].h1),
+  url: site + projectUrl(p, lang),
+};
+const isLandscape = (k: keyof typeof photos) => photos[k].src.width >= photos[k].src.height;
+---
+<Base lang={lang} paths={{ es: projectUrl(p, 'es'), en: projectUrl(p, 'en') }} title={c.title} description={`${c.summary} ${c.solution}.`}
+  waTopic={topic} product={main.formValue}
+  crumbs={[[es ? 'Proyectos' : 'Έργα', url('projects', lang)], [c.title, projectUrl(p, lang)]]} schema={[schema]}>
+  <section class="pd-head">
+    <div class="wrap pd-head__grid">
+      <div>
+        <p class="mono">{p.setting[lang]}</p>
+        <h1>{c.title}</h1>
+      </div>
+      <div class="pd-head__side">
+        <p class="lead">{c.text}</p>
+        <dl class="facts">
+          <div><dt class="mono">{es ? 'Solución' : 'Λύση'}</dt><dd>{c.solution}</dd></div>
+          <div><dt class="mono">{es ? 'Productos' : 'Προϊόντα'}</dt><dd>{p.products.map((k, i) => <>{i > 0 && ', '}<a href={url(k, lang)}>{products[k][lang].h1}</a></>)}</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href={quoteUrl(lang, main.formValue)}>{es ? 'Solicitar una instalación similar' : 'Ζητήστε μια παρόμοια εγκατάσταση'}</a>
+          <a class="link-arrow" href={waLink(lang, topic)} target="_blank" rel="noopener">{t.whatsapp} →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pd-photos">
+    <div class="wrap">
+      <div class:list={['pd-grid', `pd-grid--${Math.min(p.photos.length, 4)}`]}>
+        {p.photos.map((k, i) => (
+          <Photo {...ph(k, lang)} lang={lang} eager={i === 0}
+            ratio={i === 0 && p.photos.length > 1 ? (isLandscape(k) ? '16 / 9' : '4 / 5') : (isLandscape(k) ? '4 / 3' : '3 / 4')}
+            class={i === 0 && p.photos.length > 1 && isLandscape(k) ? 'first-wide' : ''}
+            sizes={p.photos.length === 1 ? '(max-width: 900px) 100vw, 80vw' : '(max-width: 900px) 100vw, 50vw'} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">+</span><h2>{es ? 'Otros proyectos' : 'Περισσότερα έργα'}</h2></div>
+        <div class="grid-3">{more.map((x) => <ProjectCard p={x} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand lang={lang}
+    title={es ? 'Hablemos de tu evento' : 'Ας μιλήσουμε για την εκδήλωσή σας'}
+    text={es ? 'Si quieres algo parecido para tu espacio, cuéntanos cómo es y para cuándo lo necesitas.' : 'Αν θέλετε κάτι παρόμοιο για τον χώρο σας, πείτε μας πώς είναι και πότε το χρειάζεστε.'}
+    topic={topic} product={main.formValue} button={es ? 'Solicitar presupuesto' : 'Ζητήστε προσφορά'} />
+</Base>
+
+<style>
+  .pd-head { padding: var(--s3) 0 var(--s4); }
+  .pd-head__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: start; }
+  .pd-head h1 { margin-top: var(--s2); font-size: clamp(32px, 4.2vw, 54px); }
+  .pd-head__side { display: grid; gap: var(--s3); }
+  .facts { margin: 0; border-top: 1px solid var(--negro); }
+  .facts > div { display: grid; grid-template-columns: 120px 1fr; padding: 12px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
+  .facts dd { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+  @media (max-width: 900px) { .pd-head__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .pd-grid--1 { grid-template-columns: 1fr; max-width: 980px; }
+  .pd-grid :global(.first-wide) { grid-column: span 2; }
+  @media (max-width: 700px) { .pd-grid { grid-template-columns: 1fr; } .pd-grid :global(.first-wide) { grid-column: auto; } }
+</style>

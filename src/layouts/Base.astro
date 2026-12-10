@@ -1,0 +1,282 @@
+---
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-stretch.webp';
+import ContactDock from '../components/ContactDock.astro';
+import Analytics from '../components/Analytics.astro';
+import { company, routes, ui, url, quoteUrl, type Lang, type RouteKey } from '../i18n/site';
+
+interface Props {
+  lang: Lang;
+  page?: RouteKey;
+  paths?: { es: string; en: string }; // para páginas sin clave fija (fichas de proyecto, 404)
+  title: string;
+  description: string;
+  waTopic?: string;
+  product?: string; // valor del formulario para el botón de presupuesto
+  crumbs?: [string, string][]; // [nombre, ruta] sin incluir Inicio
+  schema?: object[];
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { lang, page, paths: pathsProp, title, description, waTopic, product, crumbs, schema = [], ogImage, noindex = false } = Astro.props;
+const t = ui[lang];
+const paths = pathsProp ?? (page ? routes[page] : routes.home);
+const site = Astro.site!.toString().replace(/\/$/, '');
+const canonical = site + paths[lang];
+const fullTitle = page === 'home' ? title : `${title} | Stretch`;
+const preview = import.meta.env.PUBLIC_PREVIEW !== 'false';
+const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
+const decoActive = page === 'decoration' || page === 'lycra' || page === 'decor';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': site + '/#org',
+  name: company.name,
+  alternateName: 'Stretch',
+  legalName: company.legalName,
+  founder: { '@type': 'Person', name: 'Henrique Nano' },
+  areaServed: { '@type': 'Place', name: 'Europe' },
+  taxID: company.nipc,
+  address: { '@type': 'PostalAddress', streetAddress: company.address.street, postalCode: company.address.postalCode, addressLocality: company.address.locality, addressRegion: company.address.municipality, addressCountry: 'PT' },
+  url: site + '/',
+  logo: site + '/og-logo.png',
+  telephone: company.phoneE164,
+  email: company.email,
+  sameAs: company.sameAs,
+  contactPoint: [{
+    '@type': 'ContactPoint',
+    telephone: company.phoneE164,
+    email: company.email,
+    contactType: 'sales',
+    availableLanguage: ['el', 'en', 'es', 'pt'],
+  }],
+  location: [
+    { '@type': 'Place', name: 'Εργοστάσιο', address: { '@type': 'PostalAddress', addressLocality: 'Braga', addressCountry: 'PT' } },
+    { '@type': 'Place', name: 'Γραφείο', address: { '@type': 'PostalAddress', addressLocality: 'Seixal', addressCountry: 'PT' } },
+  ],
+};
+const crumbSchema = crumbs && crumbs.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [[t.home, routes.home[lang]], ...crumbs].map(([name, path], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: site + path,
+  })),
+} : null;
+const allSchema = [orgSchema, ...(crumbSchema ? [crumbSchema] : []), ...schema];
+---
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fafaf7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stretch Organic Structures" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="el_GR" />
+    <meta property="og:image" content={ogImage ? site + ogImage : site + '/og-logo.png'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {gsc && <meta name="google-site-verification" content={gsc} />}
+    {(preview || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    {preview && <div class="preview-bar mono">{t.preview}</div>}
+    <header class="hdr">
+      <div class="wrap hdr__in">
+        <a href={url('home', lang)} class="hdr__logo" aria-label="Stretch Organic Structures">
+          <Image src={logo} alt="Stretch Organic Structures" width={240} height={115} loading="eager" />
+        </a>
+        <nav class="hdr__nav" aria-label={t.menu}>
+          <ul>
+            {t.topNav.map(([key, label]) => <li><a class="nav-main" href={url(key, lang)} aria-current={page === key ? 'page' : undefined}>{label}</a></li>)}
+            <li class="dd">
+              <details>
+                <summary class:list={[{ active: decoActive }]}>{t.decorationLabel}</summary>
+                <ul class="dd__menu">
+                  {t.decorationNav.map(([key, label]) => (
+                    <li><a href={url(key, lang)} aria-current={key === page ? 'page' : undefined}>{label}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+            {t.nav.map(([key, label]) => (
+              <li><a href={url(key, lang)} aria-current={key === page ? 'page' : undefined}>{label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="hdr__end">
+          <a class="btn hdr__cta" href={quoteUrl(lang, product)}>{t.cta}</a>
+        </div>
+        <details class="hdr__mob">
+          <summary>{t.menu}</summary>
+          <div class="hdr__mobpanel">
+            <ul>
+              {t.productNav.slice(0, 2).map(([key, label]) => <li><a class="strong" href={url(key, lang)}>{label}</a></li>)}
+            </ul>
+            <p class="mono sep">{t.decorationLabel}</p>
+            <ul>
+              {t.decorationNav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+            </ul>
+            <ul class="sep">
+              {t.nav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+            </ul>
+            <p class="mono sep">{t.more}</p>
+            <ul>
+              {t.moreNav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+            </ul>
+            <ul class="sep">
+              <li><a class="btn" href={quoteUrl(lang, product)}>{t.cta}</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    {crumbs && crumbs.length > 0 && (
+      <nav class="crumbs wrap" aria-label="Διαδρομή">
+        <ol>
+          <li><a href={routes.home[lang]}>{t.home}</a></li>
+          {crumbs.map(([name, path], i) => (
+            <li>{i === crumbs.length - 1 ? <span aria-current="page">{name}</span> : <a href={path}>{name}</a>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="ftr">
+      <div class="wrap">
+        <div class="ftr__grid">
+          <div>
+            <Image src={logo} alt="Stretch Organic Structures" width={280} height={134} />
+            <p class="ftr__line">{t.footerLine}</p>
+          </div>
+          <div>
+            <p class="mono">{t.products}</p>
+            <ul>
+              {t.productNav.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+              {t.moreNav.slice(0, 2).map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <p class="mono">{t.company}</p>
+            <ul>
+              {t.companyLinks.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <p class="mono">{t.contact}</p>
+            <ul>
+              <li>{t.phones}:<br />{t.spain} <a href={company.phoneHref} data-track="phone">{company.phone}</a><br />{t.portugal} <a href={company.phone2Href} data-track="phone">{company.phone2}</a></li>
+              <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+              <li>{t.factory}: {company.factory}</li>
+              <li>{t.office}: {company.office}</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="rule" />
+        <div class="ftr__bottom">
+          <p class="mono">© {new Date().getFullYear()} Stretch Organic Structures</p>
+          <ul>
+            {t.legalLinks.map(([key, label]) => <li><a href={url(key, lang)}>{label}</a></li>)}
+            <li><a href="https://www.stretch.pt/" hreflang="pt" lang="pt">{t.pt}</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <ContactDock lang={lang} topic={waTopic} product={product} hideQuote={page === 'quote'} />
+    <Analytics lang={lang} />
+    <script>
+      // Cierra el desplegable de productos y el menú móvil al hacer clic fuera.
+      document.addEventListener('click', (e) => {
+        document.querySelectorAll('.dd details[open], .hdr__mob[open]').forEach((d) => {
+          if (!d.contains(e.target as Node)) d.removeAttribute('open');
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') document.querySelectorAll('.dd details[open], .hdr__mob[open]').forEach((d) => d.removeAttribute('open'));
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .preview-bar { background: var(--bambu); color: var(--hueso); text-align: center; padding: 6px 16px; }
+  .hdr { border-bottom: 1px solid var(--linea); background: var(--hueso); position: sticky; top: 0; z-index: 30; }
+  .hdr__in { display: flex; align-items: center; gap: var(--s3); min-height: 80px; }
+  .hdr__logo img { height: 52px; width: auto; }
+  .hdr__nav { margin-left: auto; }
+  .hdr__nav > ul { display: flex; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  .hdr__nav a, .dd summary { text-decoration: none; font-size: 15px; padding: 6px 0; border-bottom: 1px solid transparent; cursor: pointer; }
+  .hdr__nav a:hover, .hdr__nav a[aria-current='page'], .dd summary:hover, .dd summary.active { border-color: var(--negro); }
+  .dd { position: relative; }
+  .dd summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+  .dd summary::-webkit-details-marker { display: none; }
+  .dd summary::after { content: ''; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+  .dd__menu { position: absolute; left: -16px; top: calc(100% + 18px); background: var(--hueso); border: 1px solid var(--negro); list-style: none; margin: 0; padding: 8px 0; min-width: 260px; }
+  .dd__menu a { display: block; padding: 10px 16px; border: 0; }
+  .dd__menu a:hover, .dd__menu a[aria-current='page'] { background: var(--piedra); }
+  .hdr__end { display: flex; align-items: center; gap: var(--s2); }
+  .hdr__tel { font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .hdr__tel:hover { color: var(--bambu); }
+  .hdr__lang { text-decoration: none; color: var(--texto); border: 1px solid var(--linea); padding: 6px 8px; }
+  .hdr__lang:hover { border-color: var(--negro); }
+  .hdr__lang--mob { display: none; }
+  .hdr__cta { padding: 11px 16px; font-size: 14px; }
+  .hdr__mob { display: none; position: relative; }
+  .hdr__mob summary { cursor: pointer; list-style: none; font-family: var(--f-mono); font-size: 13px; text-transform: uppercase; border: 1px solid var(--negro); padding: 8px 12px; }
+  .hdr__mob summary::-webkit-details-marker { display: none; }
+  .hdr__mobpanel { position: absolute; right: 0; top: calc(100% + 12px); background: var(--hueso); border: 1px solid var(--negro); padding: 16px; width: min(320px, calc(100vw - 32px)); max-height: calc(100vh - 140px); overflow: auto; }
+  .hdr__mobpanel ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  .hdr__mobpanel .sep { border-top: 1px solid var(--linea); margin-top: 12px; padding-top: 10px; }
+  .hdr__mobpanel .strong { font-weight: 500; }
+  .nav-main { font-weight: 500; }
+  .hdr__mobpanel a:not(.btn) { display: block; padding: 9px 0; text-decoration: none; font-size: 17px; }
+  .hdr__mobpanel .btn { margin-top: 8px; width: 100%; justify-content: center; }
+  @media (max-width: 1440px) { .hdr__tel { display: none; } }
+  .hdr__nav a, .dd summary, .hdr__cta { white-space: nowrap; }
+  @media (max-width: 1250px) { .hdr__nav > ul { gap: 16px; } .hdr__nav a, .dd summary { font-size: 14px; } }
+  @media (max-width: 1100px) {
+    .hdr__nav, .hdr__end { display: none; }
+    .hdr__mob { margin-left: auto; }
+    .hdr__mob { display: block; }
+    .hdr__logo img { height: 42px; }
+    .hdr__in { min-height: 68px; }
+  }
+  .crumbs { padding-top: var(--s3); }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--texto-3); }
+  .crumbs li + li::before { content: '/'; margin-right: 8px; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { color: var(--negro); }
+  .ftr { border-top: 1px solid var(--negro); padding: var(--s5) 0 var(--s3); }
+  .ftr__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: var(--s4); margin-bottom: var(--s4); }
+  .ftr__grid ul { list-style: none; margin: 12px 0 0; padding: 0; font-size: 15px; line-height: 2; }
+  .ftr__grid a { text-decoration: none; }
+  .ftr__grid a:hover, .ftr__bottom a:hover { color: var(--bambu); }
+  .ftr__grid img { height: 60px; width: auto; }
+  .ftr__line { margin-top: var(--s2); color: var(--texto-2); font-size: 15px; max-width: 300px; }
+  .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); margin-top: var(--s3); }
+  .ftr__bottom .mono { color: var(--texto-3); }
+  .ftr__bottom ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3); font-size: 14px; }
+  .ftr__bottom a { text-decoration: none; }
+  @media (max-width: 900px) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .ftr__grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,9 @@
+---
+import T from '../../templates/ProjectDetail.astro';
+import { projects } from '../../i18n/projects';
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug.en }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<T lang="en" p={p} />

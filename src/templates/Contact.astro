@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Pending from '../components/Pending.astro';
+import { url, quoteUrl, waLink, ui, company, type Lang } from '../i18n/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = ui[lang];
+---
+<Base lang={lang} page="contact"
+  title={es ? 'Contacto' : 'Επικοινωνία'}
+  description={es ? `Contacta con Stretch por WhatsApp, con el formulario de presupuesto o por email. Fábrica en Braga y oficina en Seixal, Portugal.` : `Επικοινωνήστε με τη Stretch μέσω WhatsApp, με τη φόρμα προσφοράς ή με email. Εργοστάσιο στη Μπράγκα και γραφείο στο Σεϊσάλ, Πορτογαλία.`}
+  waTopic={es ? 'un proyecto' : 'ένα έργο'} crumbs={[[es ? 'Contacto' : 'Επικοινωνία', url('contact', lang)]]}>
+  <section class="c-head">
+    <div class="wrap c-grid">
+      <div>
+        <h1>{es ? 'Contacto' : 'Επικοινωνία'}</h1>
+        <p class="lead">{es ? 'Escríbenos por WhatsApp o envíanos la solicitud de presupuesto. Si ya tienes fecha, lugar o medidas, el formulario es la vía más rápida.' : 'Γράψτε μας στο WhatsApp ή στείλτε αίτημα προσφοράς. Αν έχετε ήδη ημερομηνία, χώρο ή διαστάσεις, η φόρμα είναι ο πιο γρήγορος τρόπος.'}</p>
+        <div class="actions">
+          <a class="btn" href={quoteUrl(lang)}>{t.cta}</a>
+          <a class="btn btn--ghost" href={waLink(lang)} target="_blank" rel="noopener">{t.whatsapp}</a>
+        </div>
+      </div>
+      <dl class="contact">
+        <div><dt class="mono">{es ? 'Teléfonos' : 'Τηλέφωνα'}</dt><dd>{t.spain} <a href={company.phoneHref}>{company.phone}</a><br />{t.portugal} <a href={company.phone2Href}>{company.phone2}</a></dd></div>
+        <div><dt class="mono">WhatsApp</dt><dd><a href={waLink(lang)} target="_blank" rel="noopener">{company.phone}</a></dd></div>
+        <div><dt class="mono">Email</dt><dd><a href={`mailto:${company.email}`}>{company.email}</a></dd></div>
+        <div><dt class="mono">{t.factory}</dt><dd>{company.factory}</dd></div>
+        <div><dt class="mono">{t.office}</dt><dd>{company.office}</dd></div>
+        <div><dt class="mono">{es ? 'Domicilio social' : 'Έδρα'}</dt><dd class="small">{company.legalName}<br />{company.address.street}<br />{company.address.postalCode} {company.address.locality} ({company.address.municipality}), {company.address.country}<br />NIPC {company.nipc}</dd></div>
+      </dl>
+    </div>
+    <div class="wrap pend"><Pending text={es ? 'Dirección completa de la fábrica de Braga y horario de atención.' : 'Πλήρης διεύθυνση του εργοστασίου στη Μπράγκα και ωράριο.'} /></div>
+  </section>
+  <CtaBand lang={lang} title={es ? 'Cuéntanos tu proyecto' : 'Πείτε μας για το έργο σας'} text={es ? 'Te respondemos con una propuesta y un presupuesto, sin compromiso.' : 'Θα σας απαντήσουμε με πρόταση και προσφορά, χωρίς δέσμευση.'} topic={es ? 'un proyecto' : 'ένα έργο'} />
+</Base>
+
+<style>
+  .c-head { padding: var(--s3) 0 0; }
+  .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: start; }
+  .c-grid > div { display: grid; gap: var(--s3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact { margin: 0; border-top: 1px solid var(--negro); }
+  .contact > div { display: grid; grid-template-columns: 140px 1fr; padding: 18px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
+  .contact dd { margin: 0; font-size: 20px; }
+  .contact dd.small { font-size: 16px; line-height: 1.6; }
+  .contact a { text-decoration: none; border-bottom: 1px solid var(--negro); }
+  .contact a:hover { color: var(--bambu); border-color: var(--bambu); }
+  .pend { margin-top: var(--s4); }
+  @media (max-width: 900px) { .c-grid { grid-template-columns: 1fr; gap: var(--s4); } }
+  @media (max-width: 560px) { .contact > div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

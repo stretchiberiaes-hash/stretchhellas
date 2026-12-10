@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, company, type Lang } from '../i18n/site';
+
+interface Props { lang: Lang; kind: 'legal' | 'privacy' | 'cookies' }
+const { lang, kind } = Astro.props;
+const es = lang === 'es';
+const A = company.address;
+const addr = `${A.street}, ${A.postalCode} ${A.locality} (${A.municipality}), ${A.country}`;
+
+const T = {
+  legal: es ? 'Aviso legal' : 'Νομικές πληροφορίες',
+  privacy: es ? 'Política de privacidad' : 'Πολιτική απορρήτου',
+  cookies: es ? 'Política de cookies' : 'Πολιτική cookies',
+}[kind];
+---
+<Base lang={lang} page={kind} title={T} description={es ? `${T} de Stretch Organic Structures, fabricante de tiendas beduinas Stretch y sistemas modulares de bambú, con fábrica en Braga (Portugal).` : `${T} της Stretch Organic Structures, κατασκευάστριας βεδουίνικων σκηνών Stretch και αρθρωτών συστημάτων μπαμπού, με εργοστάσιο στη Μπράγκα, Πορτογαλία.`} crumbs={[[T, url(kind, lang)]]}>
+  <section class="legal">
+    <div class="wrap">
+      <h1>{T}</h1>
+      <div class="txt">
+        {kind === 'legal' && (es ? (
+          <>
+            <h2>Titular del sitio web</h2>
+            <p>Este sitio web, stretchiberia.es, pertenece a {company.legalName}, que opera con el nombre comercial Stretch Organic Structures.</p>
+            <ul class="data">
+              <li>Razón social: {company.legalName} (sociedad unipersonal)</li>
+              <li>NIPC (número de identificación fiscal, Portugal): {company.nipc}</li>
+              <li>Domicilio: {addr}</li>
+              <li>Email: {company.email}</li>
+              <li>Teléfono: {company.phone}</li>
+            </ul>
+            <h2>Objeto</h2>
+            <p>El sitio informa sobre las estructuras de bambú, tiendas beduinas Stretch, lycras, iluminación y decoración que Stretch diseña, fabrica, vende, alquila y monta, y permite solicitar presupuesto.</p>
+            <h2>Propiedad intelectual</h2>
+            <p>Los textos, fotografías, vídeos, logotipos y diseño de este sitio pertenecen a Stretch Organic Structures o se usan con autorización. No se pueden reproducir sin permiso por escrito.</p>
+            <h2>Responsabilidad</h2>
+            <p>La información de la web es orientativa. Precios, plazos y características de cada trabajo se concretan en el presupuesto.</p>
+            <h2>Enlaces</h2>
+            <p>La web enlaza con servicios de terceros como WhatsApp o YouTube. Stretch no es responsable de su contenido ni de sus políticas.</p>
+          </>
+        ) : (
+          <>
+            <h2>Ιδιοκτήτης της ιστοσελίδας</h2>
+            <p>Αυτή η ιστοσελίδα ανήκει στην {company.legalName}, που δραστηριοποιείται με την εμπορική επωνυμία Stretch Organic Structures.</p>
+            <ul class="data">
+              <li>Επωνυμία: {company.legalName} (μονοπρόσωπη εταιρεία περιορισμένης ευθύνης)</li>
+              <li>NIPC (αριθμός φορολογικού μητρώου, Πορτογαλία): {company.nipc}</li>
+              <li>Έδρα: {addr}</li>
+              <li>Email: {company.email}</li>
+              <li>Τηλέφωνο: {company.phone}</li>
+            </ul>
+            <h2>Αντικείμενο</h2>
+            <p>Η ιστοσελίδα παρέχει πληροφορίες για τις κατασκευές από μπαμπού, τις βεδουίνικες σκηνές Stretch, τη λύκρα, τον φωτισμό και τη διακόσμηση που η Stretch σχεδιάζει, κατασκευάζει, πουλά, ενοικιάζει και τοποθετεί, και επιτρέπει την αποστολή αιτήματος προσφοράς.</p>
+            <h2>Πνευματική ιδιοκτησία</h2>
+            <p>Τα κείμενα, οι φωτογραφίες, τα βίντεο, τα λογότυπα και ο σχεδιασμός αυτής της ιστοσελίδας ανήκουν στη Stretch Organic Structures ή χρησιμοποιούνται με άδεια. Δεν επιτρέπεται η αναπαραγωγή τους χωρίς γραπτή άδεια.</p>
+            <h2>Ευθύνη</h2>
+            <p>Οι πληροφορίες της ιστοσελίδας είναι ενδεικτικές. Οι τιμές, οι χρόνοι και τα χαρακτηριστικά κάθε δουλειάς ορίζονται στην προσφορά.</p>
+            <h2>Σύνδεσμοι</h2>
+            <p>Η ιστοσελίδα περιέχει συνδέσμους προς υπηρεσίες τρίτων, όπως το WhatsApp και το YouTube. Η Stretch δεν ευθύνεται για το περιεχόμενο ή τις πολιτικές τους.</p>
+          </>
+        ))}
+
+        {kind === 'privacy' && (es ? (
+          <>
+            <h2>Responsable del tratamiento</h2>
+            <p>{company.legalName} (Stretch Organic Structures), NIPC {company.nipc}, {addr}. Contacto: {company.email} · {company.phone}.</p>
+            <h2>Qué datos recogemos</h2>
+            <p>Los que nos das al pedir presupuesto o al contactar con nosotros: nombre, empresa, email, teléfono, ubicación y fecha del proyecto, y la descripción de lo que necesitas.</p>
+            <h2>Para qué los usamos</h2>
+            <p>Solo para responder a tu solicitud, preparar el presupuesto y, si lo aceptas, gestionar el trabajo. No los usamos para enviarte publicidad ni los cedemos a terceros para ese fin.</p>
+            <h2>Base legal</h2>
+            <p>Tu consentimiento al enviar la solicitud y, si contratas, la ejecución del contrato.</p>
+            <h2>Cuánto tiempo los guardamos</h2>
+            <p>Mientras dure la relación y, después, el tiempo que exija la ley para atender posibles responsabilidades.</p>
+            <h2>Quién más puede tratarlos</h2>
+            <p>Los proveedores que usamos para recibir los mensajes: nuestro correo electrónico (Gmail, de Google) y FormSubmit, el servicio que nos hace llegar el formulario de presupuesto a ese correo. Si nos escribes por WhatsApp, se aplica también la política de privacidad de WhatsApp.</p>
+            <h2>Tus derechos</h2>
+            <p>Puedes pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos, u oponerte a su tratamiento, escribiendo a {company.email}. También puedes presentar una reclamación ante la Comissão Nacional de Proteção de Dados (CNPD) de Portugal o ante la autoridad de protección de datos de tu país, como la Agencia Española de Protección de Datos (AEPD).</p>
+          </>
+        ) : (
+          <>
+            <h2>Υπεύθυνος επεξεργασίας</h2>
+            <p>{company.legalName} (Stretch Organic Structures), NIPC {company.nipc}, {addr}. Επικοινωνία: {company.email} · {company.phone}.</p>
+            <h2>Ποια δεδομένα συλλέγουμε</h2>
+            <p>Όσα μας δίνετε όταν ζητάτε προσφορά ή επικοινωνείτε μαζί μας: όνομα, εταιρεία, email, τηλέφωνο, τοποθεσία και ημερομηνία του έργου, και την περιγραφή αυτού που χρειάζεστε.</p>
+            <h2>Για ποιο σκοπό τα χρησιμοποιούμε</h2>
+            <p>Μόνο για να απαντήσουμε στο αίτημά σας, να ετοιμάσουμε την προσφορά και, αν την αποδεχτείτε, να διαχειριστούμε τη δουλειά. Δεν τα χρησιμοποιούμε για διαφήμιση ούτε τα δίνουμε σε τρίτους για τον σκοπό αυτό.</p>
+            <h2>Νομική βάση</h2>
+            <p>Η συγκατάθεσή σας όταν στέλνετε το αίτημα και, αν προχωρήσετε, η εκτέλεση της σύμβασης.</p>
+            <h2>Πόσο καιρό τα κρατάμε</h2>
+            <p>Όσο διαρκεί η συνεργασία και, μετά, για το διάστημα που ορίζει ο νόμος.</p>
+            <h2>Ποιος άλλος μπορεί να τα επεξεργαστεί</h2>
+            <p>Οι πάροχοι που χρησιμοποιούμε για να λαμβάνουμε τα μηνύματα: το email μας (Gmail, της Google) και το FormSubmit, η υπηρεσία που μας στέλνει τη φόρμα προσφοράς σε αυτό το email. Αν μας γράψετε στο WhatsApp, ισχύει επίσης η πολιτική απορρήτου του WhatsApp.</p>
+            <h2>Τα δικαιώματά σας</h2>
+            <p>Μπορείτε να ζητήσετε πρόσβαση, διόρθωση, διαγραφή, περιορισμό ή φορητότητα των δεδομένων σας, ή να αντιταχθείτε στην επεξεργασία τους, γράφοντας στο {company.email}. Μπορείτε επίσης να υποβάλετε καταγγελία στην Comissão Nacional de Proteção de Dados (CNPD) της Πορτογαλίας ή στην Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα της Ελλάδας.</p>
+          </>
+        ))}
+
+        {kind === 'cookies' && (es ? (
+          <>
+            <h2>Qué usa esta web</h2>
+            <p>La web no instala cookies publicitarias. Guarda en tu navegador si has aceptado o rechazado la medición, para no volver a preguntarte.</p>
+            <h2>Medición de visitas</h2>
+            <p>Usamos Google Analytics, que solo se carga si lo aceptas en el aviso de cookies. Sirve para saber cuántas personas visitan la web y qué páginas consultan. Puedes rechazarlo y la web funciona igual.</p>
+            <h2>Vídeos</h2>
+            <p>Los vídeos de YouTube se cargan desde youtube-nocookie.com y solo cuando pulsas para verlos.</p>
+            <h2>Cómo cambiar tu elección</h2>
+            <p>Borra los datos de este sitio en tu navegador y la web te volverá a preguntar.</p>
+          </>
+        ) : (
+          <>
+            <h2>Τι χρησιμοποιεί αυτή η ιστοσελίδα</h2>
+            <p>Η ιστοσελίδα δεν εγκαθιστά διαφημιστικά cookies. Αποθηκεύει στον browser σας αν αποδεχτήκατε ή απορρίψατε τη μέτρηση επισκέψεων, για να μη σας ξαναρωτήσει.</p>
+            <h2>Μέτρηση επισκέψεων</h2>
+            <p>Χρησιμοποιούμε το Google Analytics, που φορτώνεται μόνο αν το αποδεχτείτε στην ειδοποίηση για τα cookies. Μας δείχνει πόσοι άνθρωποι επισκέπτονται την ιστοσελίδα και ποιες σελίδες διαβάζουν. Μπορείτε να το απορρίψετε και η ιστοσελίδα λειτουργεί κανονικά.</p>
+            <h2>Βίντεο</h2>
+            <p>Τα βίντεο του YouTube φορτώνονται από το youtube-nocookie.com και μόνο όταν πατήσετε για να τα δείτε.</p>
+            <h2>Πώς αλλάζετε την επιλογή σας</h2>
+            <p>Διαγράψτε τα δεδομένα αυτής της ιστοσελίδας από τον browser σας και θα σας ξαναρωτήσει.</p>
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal { padding: var(--s3) 0 var(--s5); }
+  .txt { max-width: 760px; margin-top: var(--s4); display: grid; gap: var(--s2); }
+  .txt h2 { font-size: 22px; margin-top: var(--s3); }
+  .txt p, .data { color: var(--texto-2); }
+  .data { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+</style>

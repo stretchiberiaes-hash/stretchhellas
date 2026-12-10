@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../i18n/site';
+---
+<Base lang="en" paths={{ es: '/404.html', en: '/404.html' }} title="Η σελίδα δεν βρέθηκε" description="Αυτή η σελίδα δεν υπάρχει." noindex>
+  <section class="nf">
+    <div class="wrap">
+      <p class="mono">404</p>
+      <h1>Αυτή η σελίδα δεν υπάρχει</h1>
+      <p class="lead">Ίσως ο σύνδεσμος είναι λάθος ή η σελίδα έχει αλλάξει διεύθυνση.</p>
+      <div class="actions">
+        <a class="btn" href={url('home', 'en')}>Αρχική σελίδα</a>
+        <a class="btn btn--ghost" href={url('quote', 'en')}>Ζητήστε προσφορά</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { padding: var(--s5) 0; }
+  .nf h1 { margin: var(--s2) 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+</style>

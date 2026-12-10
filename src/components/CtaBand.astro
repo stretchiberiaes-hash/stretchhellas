@@ -1,0 +1,34 @@
+---
+// Llamada a la acción al final de cada página: presupuesto y WhatsApp.
+import CtaRow from './CtaRow.astro';
+import { company, ui, type Lang } from '../i18n/site';
+interface Props { lang: Lang; title: string; text: string; topic?: string; product?: string; mode?: string; button?: string }
+const { lang, title, text, topic, product, mode, button } = Astro.props;
+const t = ui[lang];
+---
+<section class="cta">
+  <div class="wrap cta__in">
+    <div>
+      <h2>{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="cta__side">
+      <CtaRow lang={lang} product={product} topic={topic} mode={mode} button={button} tone="light" />
+      <a class="cta__tel" href={`mailto:${company.email}`}>{company.email}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { background: var(--negro); color: var(--hueso); padding: var(--s5) 0; margin-top: var(--s6); }
+  .cta .lead { color: var(--piedra); margin-top: var(--s2); }
+  .cta__in { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s4); align-items: end; }
+  .cta__side { display: grid; gap: var(--s2); justify-items: end; }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+  .cta .btn { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+  .cta .btn:hover { background: var(--bambu); color: var(--hueso); border-color: var(--bambu); }
+  .cta .btn--ghost { background: transparent; color: var(--hueso); border-color: var(--hueso); }
+  .cta__tel { color: var(--piedra); text-decoration: none; font-size: 15px; }
+  .cta__tel:hover { color: var(--hueso); }
+  @media (max-width: 900px) { .cta__in { grid-template-columns: 1fr; } .cta__side, .cta__actions { justify-items: start; justify-content: flex-start; } }
+</style>

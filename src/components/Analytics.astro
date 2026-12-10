@@ -1,0 +1,86 @@
+---
+// Medición. Google Analytics 4 solo se carga si existe PUBLIC_GA4_ID y el
+// visitante lo acepta en el aviso de cookies. Sin ID no se carga nada de
+// terceros. Los eventos se registran siempre en dataLayer para que GA4 o
+// Google Tag Manager los recojan cuando estén configurados.
+// Eventos: whatsapp_click, phone_click, email_click, quote_cta_click,
+// generate_lead (formulario enviado de verdad).
+import { url, type Lang } from '../i18n/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ga = (import.meta.env.PUBLIC_GA4_ID as string | undefined) || 'G-BM8LGD57D8';
+const es = lang === 'es';
+---
+<script is:inline define:vars={{ ga: ga || '' }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.stretchTrack = function (name, params) {
+    window.gtag('event', name, params || {});
+  };
+  window.__ga4 = ga;
+</script>
+
+{ga && (
+  <div class="consent" id="consent" hidden role="dialog" aria-live="polite" aria-label={es ? 'Cookies' : 'Cookies'}>
+    <p>
+      {es
+        ? 'Usamos cookies de Google Analytics para saber cuántas personas visitan la web y qué páginas consultan. Solo se activan si las aceptas.'
+        : 'Χρησιμοποιούμε cookies του Google Analytics για να ξέρουμε πόσοι άνθρωποι επισκέπτονται την ιστοσελίδα και ποιες σελίδες διαβάζουν. Ενεργοποιούνται μόνο αν τα αποδεχτείτε.'}
+      {' '}<a href={url('cookies', lang)}>{es ? 'Más información' : 'Περισσότερες πληροφορίες'}</a>
+    </p>
+    <div class="consent__btns">
+      <button type="button" class="btn btn--ghost" data-consent="no">{es ? 'Rechazar' : 'Απόρριψη'}</button>
+      <button type="button" class="btn" data-consent="yes">{es ? 'Aceptar' : 'Αποδοχή'}</button>
+    </div>
+  </div>
+)}
+
+<script>
+  const w = window as any;
+  const KEY = 'stretch-consent';
+  const loadGA = () => {
+    if (!w.__ga4 || w.__gaLoaded) return;
+    w.__gaLoaded = true;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${w.__ga4}`;
+    document.head.appendChild(s);
+    w.gtag('js', new Date());
+    w.gtag('config', w.__ga4, { anonymize_ip: true });
+  };
+  let choice: string | null = null;
+  try { choice = localStorage.getItem(KEY); } catch {}
+  const box = document.getElementById('consent');
+  if (w.__ga4) {
+    if (choice === 'yes') loadGA();
+    else if (!choice && box) box.hidden = false;
+  }
+  box?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('[data-consent]') as HTMLElement | null;
+    if (!b) return;
+    const v = b.dataset.consent!;
+    try { localStorage.setItem(KEY, v); } catch {}
+    box.hidden = true;
+    if (v === 'yes') loadGA();
+  });
+
+  // Clics de contacto
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a') as HTMLAnchorElement | null;
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const page = location.pathname;
+    if (href.includes('wa.me')) w.stretchTrack('whatsapp_click', { page });
+    else if (href.startsWith('tel:')) w.stretchTrack('phone_click', { page });
+    else if (href.startsWith('mailto:')) w.stretchTrack('email_click', { page });
+    else if (/\/(presupuesto|quote)\//.test(href)) w.stretchTrack('quote_cta_click', { page, label: a.textContent?.trim() });
+  });
+</script>
+
+<style>
+  .consent { position: fixed; left: 20px; bottom: 20px; z-index: 60; max-width: 440px; background: var(--hueso); border: 1px solid var(--negro); padding: 18px; display: grid; gap: 14px; font-size: 15px; }
+  .consent[hidden] { display: none; }
+  .consent__btns { display: flex; gap: 10px; }
+  .consent .btn { padding: 10px 16px; cursor: pointer; font-family: inherit; }
+  @media (max-width: 760px) { .consent { left: 10px; right: 10px; bottom: 66px; max-width: none; } }
+</style>

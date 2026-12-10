@@ -1,0 +1,446 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import DataStrip from '../components/DataStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import InlineCta from '../components/InlineCta.astro';
+import CtaRow from '../components/CtaRow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Pending from '../components/Pending.astro';
+import { url, quoteUrl, waLink, ui, company, type Lang, type ProductKey } from '../i18n/site';
+import { ph } from '../i18n/photos';
+import { products } from '../i18n/products';
+import { projects } from '../i18n/projects';
+
+interface Props { lang: Lang; kind: ProductKey }
+const { lang, kind } = Astro.props;
+const t = ui[lang];
+const es = lang === 'es';
+const off = kind === 'bamboo' ? 1 : 0;
+const P = products[kind];
+const d = P[lang];
+const related = projects.filter((p) => p.products.includes(kind)).slice(0, 3);
+const site = Astro.site!.toString().replace(/\/$/, '');
+
+const L = es
+  ? { buy: 'Comprar', hire: 'Alquilar', buyBtn: 'Presupuesto de compra', hireBtn: 'Consultar disponibilidad', gallery: 'Fotos', projects: 'Proyectos con esta solución', allProjects: 'Ver todos los proyectos', icta: 'Cuéntanos cómo es tu espacio y te proponemos una solución a medida.', ictaBtn: 'Solicitar información', modes: 'Compra o alquiler', buyMode: 'Compra', hireMode: 'Alquiler' }
+  : { buy: 'Αγορά', hire: 'Ενοικίαση', buyBtn: 'Προσφορά αγοράς', hireBtn: 'Ρωτήστε για διαθεσιμότητα', gallery: 'Φωτογραφίες', projects: 'Έργα με αυτή τη λύση', allProjects: 'Δείτε όλα τα έργα', icta: 'Πείτε μας πώς είναι ο χώρος σας και θα σας προτείνουμε μια λύση στα μέτρα σας.', ictaBtn: 'Επικοινωνήστε μαζί μας', modes: 'Αγορά ή ενοικίαση', buyMode: 'Αγορά', hireMode: 'Ενοικίαση' };
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.h1,
+  serviceType: d.h1,
+  description: d.description,
+  provider: { '@id': site + '/#org' },
+  url: site + url(kind, lang),
+  offers: [
+    { '@type': 'Offer', businessFunction: 'http://purl.org/goodrelations/v1#Sell', availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', availability: 'https://schema.org/InStock' },
+  ],
+};
+---
+<Base lang={lang} page={kind} title={d.title} description={d.description} waTopic={d.waTopic} product={d.formValue}
+  crumbs={kind === 'lycra' || kind === 'decor' ? [[ui[lang].decorationLabel, url('decoration', lang)], [d.h1, url(kind, lang)]] : [[d.h1, url(kind, lang)]]} schema={[serviceSchema]}>
+
+  {P.layout === 'full' ? (
+    <section class="ph-full">
+      <div class="ph-full__img"><Photo {...ph(P.hero!, lang)} ratio="16 / 9" lang={lang} eager sizes="100vw" /></div>
+      <div class="wrap ph-full__grid">
+        <div>
+          <p class="mono">{d.eyebrow}</p>
+          <h1>{d.h1}</h1>
+        </div>
+        <div class="ph-full__side">
+          <p class="lead">{d.lead}</p>
+          <CtaRow lang={lang} product={d.formValue} topic={d.waTopic} />
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="ph-split">
+      <div class="wrap ph-split__grid">
+        <div class="ph-split__text">
+          <p class="mono">{d.eyebrow}</p>
+          <h1>{d.h1}</h1>
+          <p class="lead">{d.lead}</p>
+          <CtaRow lang={lang} product={d.formValue} topic={d.waTopic} />
+        </div>
+        {P.hero && <Photo {...ph(P.hero, lang)} ratio="4 / 3" lang={lang} eager />}
+      </div>
+    </section>
+  )}
+
+  <div class="wrap"><DataStrip items={d.strip} /></div>
+
+  <section class="section intro">
+    <div class="wrap intro__grid">
+      <h2>{d.introTitle}</h2>
+      <div class="intro__body">
+        {d.intro.map((p) => <p>{p}</p>)}
+        {kind === 'bamboo' && (
+          <figure class="intro__fig">
+            <Photo {...ph('canasBases', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 60vw" />
+            <figcaption class="mono">{es ? 'Cañas de bambú enteras unidas con los conectores Stretch' : 'Ολόκληρα καλάμια μπαμπού ενωμένα με συνδέσμους Stretch'}</figcaption>
+          </figure>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {kind === 'tents' && (
+    <section class="pvc">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'PVC elástico' : 'Ελαστικό PVC'}</span><div><h2>{es ? 'Por qué nuestras tiendas beduinas' : 'Γιατί οι βεδουίνικες σκηνές μας'}</h2>
+          <p class="lead sub">{es ? 'El PVC elástico que usamos viene de Alemania. Estas son las ventajas que notarás desde el primer montaje.' : 'Το ελαστικό PVC που χρησιμοποιούμε έρχεται από τη Γερμανία. Αυτά είναι τα πλεονεκτήματα που θα δείτε από το πρώτο στήσιμο.'}</p></div></div>
+        <ul class="pvc__list">
+          {(es ? [
+            ['No se manchan con facilidad', 'El polvo y la suciedad no se agarran al tejido.'],
+            ['No cogen moho', 'El PVC no acumula moho; la tienda se mantiene limpia.'],
+            ['Alta resistencia', 'Un tejido fuerte, pensado para trabajar tensado y al aire libre.'],
+            ['Protección UV', 'Sombra que protege del sol en las horas más duras.'],
+            ['Ignífugas', 'Material antiincendio, para más seguridad en cualquier evento.'],
+            ['Con garantía', 'Te detallamos las condiciones en el presupuesto.'],
+          ] : [
+            ['Δεν λερώνονται εύκολα', 'Η σκόνη και η βρωμιά δεν πιάνονται στο ύφασμα.'],
+            ['Δεν πιάνουν μούχλα', 'Το PVC δεν μαζεύει μούχλα, έτσι η σκηνή μένει καθαρή.'],
+            ['Υψηλή αντοχή', 'Ένα ανθεκτικό ύφασμα, φτιαγμένο για να δουλεύει τεντωμένο και σε εξωτερικό χώρο.'],
+            ['Προστασία UV', 'Σκιά που προστατεύει από τον ήλιο τις πιο δύσκολες ώρες.'],
+            ['Βραδύκαυστες', 'Βραδύκαυστο υλικό, για περισσότερη ασφάλεια σε κάθε εκδήλωση.'],
+            ['Με εγγύηση', 'Σας αναφέρουμε τους όρους στην προσφορά.'],
+          ]).map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+        </ul>
+        <div class="heat">
+          <div class="heat__text">
+            <p class="mono">{es ? 'Verano en España' : 'Καλοκαίρι στην Ελλάδα'}</p>
+            <h3>{es ? 'Sombra para las olas de calor' : 'Σκιά για τους καύσωνες'}</h3>
+            <p>{es
+              ? 'Los veranos traen olas de calor cada vez más fuertes. Una tienda beduina Stretch crea una sombra amplia donde se está mucho mejor.'
+              : 'Τα καλοκαίρια φέρνουν όλο και πιο έντονους καύσωνες. Μια βεδουίνικη σκηνή Stretch δημιουργεί πλατιά σκιά, όπου νιώθει κανείς πολύ πιο άνετα.'}</p>
+            <p>{es
+              ? 'Y si quieres ir más allá, dentro se puede instalar un sistema de refrigeración opcional por nebulización, integrado en nuestras luminarias. Funciona con agua nebulizada: una niebla de microgotas que se evapora en el aire y refresca el ambiente bajo la tienda, justo donde están tus invitados.'
+              : 'Και αν θέλετε κάτι παραπάνω, μπορεί να τοποθετηθεί στο εσωτερικό ένα προαιρετικό σύστημα ψύξης, ενσωματωμένο στα φωτιστικά μας. Λειτουργεί με νεφελοποιημένο νερό: μια λεπτή ομίχλη από μικροσταγόνες που εξατμίζεται στον αέρα και δροσίζει τον χώρο κάτω από τη σκηνή, ακριβώς εκεί όπου βρίσκονται οι καλεσμένοι σας.'}</p>
+            <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias con refrigeración por nebulización' : 'Δείτε τα φωτιστικά με ψύξη νερού'} →</a>
+          </div>
+          <Photo {...ph('tbMesas', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+        <div class="mod-cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Pedir presupuesto de mi tienda' : 'Ζητήστε προσφορά για τη σκηνή μου'} /></div>
+      </div>
+    </section>
+  )}
+
+  {kind === 'bamboo' && (
+    <section class="section section--tight modular">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Sistema modular' : 'Αρθρωτό σύστημα'}</span><div><h2>{es ? 'Cómo funciona nuestro sistema modular' : 'Πώς λειτουργεί το αρθρωτό μας σύστημα'}</h2>
+          <p class="lead sub">{es
+            ? 'Es un sistema nuevo, innovador y pionero. Las cañas de bambú se unen con conectores metálicos de alta resistencia y las piezas encajan entre sí: cubos, pórticos en A, trípodes con cono textil y cubiertas de varios módulos.'
+            : 'Είναι ένα νέο, καινοτόμο και πρωτοποριακό σύστημα. Τα καλάμια μπαμπού ενώνονται με μεταλλικούς συνδέσμους υψηλής αντοχής και τα κομμάτια ταιριάζουν μεταξύ τους: κύβοι, πλαίσια σε σχήμα Α, τρίποδα με υφασμάτινους κώνους και στέγαστρα πολλών ενοτήτων.'}</p></div></div>
+        <ol class="steps">
+          {(es ? [
+            ['Diseño', 'Partimos de tu espacio y del uso previsto, y diseñamos la estructura en 3D para que la veas antes de fabricarla.'],
+            ['Unión', 'Cada caña entra en su conector metálico de alta resistencia y queda fijada. Hay piezas para cada necesidad: esquinas, cruces, bases y anclajes.'],
+            ['Módulos', 'Los módulos encajan entre sí y se combinan hasta cubrir el espacio, de un cubo a un pabellón entero.'],
+            ['Montaje', 'Lo monta nuestro equipo. Se desmonta y se vuelve a montar en otro lugar tantas veces como haga falta.'],
+          ] : [
+            ['Σχεδιασμός', 'Ξεκινάμε από τον χώρο σας και τη χρήση του, και σχεδιάζουμε την κατασκευή σε 3D για να τη δείτε πριν την κατασκευάσουμε.'],
+            ['Ένωση', 'Κάθε καλάμι μπαίνει στον μεταλλικό σύνδεσμο υψηλής αντοχής και στερεώνεται. Υπάρχουν κομμάτια για κάθε ανάγκη: γωνίες, διασταυρώσεις, βάσεις και αγκυρώσεις.'],
+            ['Ενότητες', 'Οι ενότητες ταιριάζουν μεταξύ τους και συνδυάζονται μέχρι να καλύψουν τον χώρο, από έναν κύβο μέχρι ένα ολόκληρο περίπτερο.'],
+            ['Τοποθέτηση', 'Το στήνει η δική μας ομάδα. Ξεστήνεται και ξαναστήνεται σε άλλο σημείο όσες φορές χρειαστεί.'],
+          ]).map(([h, p], i) => <li><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
+        </ol>
+        <div class="mod-grid">
+          {(['modular1', 'modular2', 'modularPlanta'] as const).map((k) => (
+            <figure>
+              <Photo {...ph(k, lang)} ratio="1080 / 763" lang={lang} sizes="(max-width: 900px) 100vw, 33vw" />
+              <figcaption class="mono">{es ? 'Modelo en 3D' : 'Μοντέλο 3D'}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="mod-note">{es ? 'Imágenes de diseño, no fotografías de montajes.' : 'Εικόνες σχεδιασμού, όχι φωτογραφίες εγκαταστάσεων.'}</p>
+        <div class="mod-cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Diseñar mi estructura' : 'Σχεδιάστε την κατασκευή μου'} /></div>
+      </div>
+    </section>
+  )}
+  {kind === 'bamboo' && (
+    <section class="conn">
+      <div class="wrap conn__grid">
+        <div class="conn__text">
+          <p class="mono">{es ? 'Nuevo · Innovador · Pionero · Alta resistencia' : 'Νέο · Καινοτόμο · Πρωτοποριακό · Υψηλή αντοχή'}</p>
+          <h2>{es ? 'Conectores Stretch: el bambú, por fin, como sistema constructivo' : 'Σύνδεσμοι Stretch: το μπαμπού, επιτέλους, ως δομικό σύστημα'}</h2>
+          {es ? (
+            <>
+              <p>Unimos la sostenibilidad del bambú con conectores metálicos de alta resistencia, innovadores y de fabricación propia, con muchas soluciones para responder a lo que necesite cada proyecto. Es un sistema nuevo, pionero y una novedad a nivel mundial en estructuras.</p>
+              <p>Cada caña entra en su conector y queda fijada. El resultado es una solución de ingeniería capaz de soportar grandes cargas con un impacto ambiental bajo: estructuras modernas, muy estables, duraderas y seguras. La ligereza del bambú, con la fuerza del acero.</p>
+              <p>Y sirve para sustituir a los antiguos sistemas modulares de truss de aluminio: la misma lógica de módulos, con un material natural y una imagen que no tiene nada de industrial.</p>
+            </>
+          ) : (
+            <>
+              <p>Συνδυάζουμε τη βιωσιμότητα του μπαμπού με καινοτόμους μεταλλικούς συνδέσμους υψηλής αντοχής, δικής μας κατασκευής, με πολλές λύσεις για ό,τι χρειάζεται κάθε έργο. Είναι ένα νέο, πρωτοποριακό σύστημα και μια παγκόσμια καινοτομία στις κατασκευές.</p>
+              <p>Κάθε καλάμι μπαίνει στον σύνδεσμό του και στερεώνεται. Το αποτέλεσμα είναι μια λύση μηχανικής που αντέχει μεγάλα φορτία με χαμηλό περιβαλλοντικό αποτύπωμα: σύγχρονες, πολύ σταθερές, ανθεκτικές και ασφαλείς κατασκευές. Η ελαφρότητα του μπαμπού, με τη δύναμη του ατσαλιού.</p>
+              <p>Και μπορεί να αντικαταστήσει τα παλιά αρθρωτά συστήματα truss αλουμινίου: η ίδια αρθρωτή λογική, με ένα φυσικό υλικό και μια εικόνα που δεν έχει τίποτα βιομηχανικό.</p>
+            </>
+          )}
+          <ul>
+            <li>{es ? 'Sistema nuevo, innovador y pionero: una novedad a nivel mundial' : 'Ένα νέο, καινοτόμο και πρωτοποριακό σύστημα: μια παγκόσμια καινοτομία'}</li>
+            <li>{es ? 'Conectores metálicos de alta resistencia, con soluciones para cada necesidad' : 'Μεταλλικοί σύνδεσμοι υψηλής αντοχής, με λύσεις για κάθε ανάγκη'}</li>
+            <li>{es ? 'Sustituye a los antiguos sistemas modulares de truss de aluminio' : 'Αντικαθιστά τα παλιά αρθρωτά συστήματα truss αλουμινίου'}</li>
+            <li>{es ? 'Soldaduras de alta resistencia, preparadas para grandes cargas' : 'Συγκολλήσεις υψηλής αντοχής, για μεγάλα φορτία'}</li>
+            <li>{es ? 'Muy estable, duradero y seguro' : 'Πολύ σταθερό, ανθεκτικό και ασφαλές'}</li>
+            <li>{es ? 'Sostenible: bambú natural y bajo impacto ambiental' : 'Βιώσιμο: φυσικό μπαμπού και χαμηλό περιβαλλοντικό αποτύπωμα'}</li>
+            <li>{es ? 'Se monta y se desmonta por módulos, una y otra vez' : 'Στήνεται και ξεστήνεται σε ενότητες, ξανά και ξανά'}</li>
+            <li>{es ? 'Fabricación propia, con la marca Stretch grabada en cada pieza' : 'Δική μας κατασκευή, με το σήμα Stretch χαραγμένο σε κάθε κομμάτι'}</li>
+          </ul>
+          <CtaRow lang={lang} product={d.formValue} topic={d.waTopic} tone="light" button={es ? 'Diseñemos tu estructura' : 'Ας σχεδιάσουμε την κατασκευή σας'} />
+        </div>
+        <div class="conn__imgs">
+          <Photo {...ph('cuboMontaje', lang)} ratio="16 / 10" lang={lang} class="wide" sizes="(max-width: 900px) 100vw, 50vw" />
+          <Photo {...ph('conectoresPila', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
+          <Photo {...ph('conectoresMarca', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" position="40% center" />
+          <Photo {...ph('baseAnclaje2', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
+          <Photo {...ph('conectoresTaller', lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />
+        </div>
+      </div>
+    </section>
+  )}
+
+  {kind === 'bamboo' && (
+    <section class="section sol" id="soluciones">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Sistema' : 'Σύστημα'}</span><div><h2>{es ? 'Soluciones del sistema modular' : 'Λύσεις του αρθρωτού συστήματος'}</h2>
+          <p class="lead sub">{es ? 'La estructura de bambú es la base. Sobre ella se añade la cubierta y, cuando hace falta, la ventilación y la refrigeración.' : 'Η κατασκευή από μπαμπού είναι η βάση. Από πάνω προστίθεται το κάλυμμα και, όπου χρειάζεται, αερισμός και ψύξη.'}</p></div></div>
+        <div class="sol__grid">
+          <div class="sol__group">
+            <Photo {...ph('cuboMontaje', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
+            <p class="mono">{es ? 'Estructura' : 'Κατασκευή'}</p>
+            <h3>{es ? 'Estructuras modulares de bambú' : 'Αρθρωτές κατασκευές από μπαμπού'}</h3>
+            <p>{es ? 'Cubos, pórticos en A, trípodes y cubiertas de varios módulos, unidos con los conectores Stretch.' : 'Κύβοι, πλαίσια σε σχήμα Α, τρίποδα και στέγαστρα πολλών ενοτήτων, ενωμένα με συνδέσμους Stretch.'}</p>
+          </div>
+          <div class="sol__group" id="cubiertas">
+            <Photo {...ph('plazaMediodia', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
+            <p class="mono">{es ? 'Cubiertas' : 'Καλύμματα'}</p>
+            <h3>{es ? 'Cubiertas de PVC stretch' : 'Καλύμματα από ελαστικό PVC'}</h3>
+            <p>{es ? 'PVC stretch procedente de Alemania: flexible, impermeable y tensado sobre la estructura modular. Liso en blanco o beige, pintado a medida o iluminado: sombra amplia para terrazas, festivales y escenarios.' : 'Ελαστικό PVC από τη Γερμανία: εύκαμπτο, αδιάβροχο και τεντωμένο πάνω στην αρθρωτή κατασκευή. Απλό λευκό ή μπεζ, ζωγραφισμένο κατά παραγγελία ή φωτισμένο: πλατιά σκιά για βεράντες, φεστιβάλ και σκηνές.'}</p>
+            <Photo {...ph('lona2', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
+          </div>
+          <div class="sol__group" id="climatizacion">
+            <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
+            <p class="mono">{es ? 'Climatización' : 'Κλιματισμός'}</p>
+            <h3>{es ? 'Luminarias con sistema de refrigeración' : 'Φωτιστικά με σύστημα ψύξης'}</h3>
+            <p>{es ? 'Estructuras de bambú con ventilación y refrigeración por agua nebulizada integradas, y luz para cuando cae el sol. Refrescan las zonas de estar de terrazas y eventos al aire libre.' : 'Κατασκευές από μπαμπού με ενσωματωμένο αερισμό και ψύξη με νεφελοποιημένο νερό, και φως για μετά τη δύση. Δροσίζουν τους χώρους παραμονής σε βεράντες και υπαίθριες εκδηλώσεις.'}</p>
+            <Photo {...ph('luminariaDiseno', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
+            <p class="mono cap">{es ? 'Nuevo modelo con pantallas de fibra natural' : 'Νέο μοντέλο με καπέλα από φυσική ίνα'}</p>
+            <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias' : 'Δείτε τα φωτιστικά'} →</a>
+          </div>
+        </div>
+        <div class="sol__cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Consultar una solución' : 'Ρωτήστε για μια λύση'} /></div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">01</span><h2>{d.usesTitle}</h2></div>
+      <ol class="uses">
+        {d.uses.map(([h, p], i) => <li><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {kind === 'lycra' && (
+    <section class="section section--tight big">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Gran escala' : 'Μεγάλη κλίμακα'}</span><div><h2>{es ? 'Proyectos de decoración a gran escala' : 'Έργα διακόσμησης μεγάλης κλίμακας'}</h2>
+          <p class="lead sub">{es ? 'Calles enteras, plazas y recintos de fiestas cubiertos de sombra y color de punta a punta. Antes de montar, diseñamos el proyecto en 3D para que veas cómo va a quedar.' : 'Ολόκληροι δρόμοι, πλατείες και χώροι φεστιβάλ καλυμμένοι με σκιά και χρώμα από άκρη σε άκρη. Πριν από την τοποθέτηση σχεδιάζουμε το έργο σε 3D, για να δείτε πώς θα είναι.'}</p></div></div>
+        <div class="big__grid">
+          <Photo {...ph('calleColoresCenital', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" />
+          <Photo {...ph('calleRoja', lang)} ratio="16 / 10" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" />
+          <figure><Photo {...ph('renderGran1', lang)} ratio="1080 / 435" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /><figcaption class="mono">{es ? 'Diseño en 3D de un proyecto' : 'Σχέδιο 3D ενός έργου'}</figcaption></figure>
+          <figure><Photo {...ph('renderGran2', lang)} ratio="1080 / 435" lang={lang} sizes="(max-width: 900px) 100vw, 50vw" /><figcaption class="mono">{es ? 'Diseño en 3D de un proyecto' : 'Σχέδιο 3D ενός έργου'}</figcaption></figure>
+        </div>
+        <div class="mod-cta"><CtaRow lang={lang} product={d.formValue} topic={d.waTopic} button={es ? 'Hablemos de tu proyecto' : 'Ας μιλήσουμε για το έργο σας'} /></div>
+      </div>
+    </section>
+  )}
+  {kind === 'lycra' && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Vídeo' : 'Βίντεο'}</span><div><h2>{es ? 'Techos de PVC stretch que se mueven con la luz' : 'Οροφές από ελαστικό PVC που κινούνται με το φως'}</h2><p class="lead sub">{es ? 'De noche, la iluminación convierte la cubierta en un espectáculo.' : 'Τη νύχτα, ο φωτισμός κάνει το στέγαστρο θέαμα.'}</p></div></div>
+        <div class="vids">
+          <video src="/video/techo-pvc-1.mp4" poster="/video/techo-pvc-1.jpg" muted loop playsinline autoplay preload="none" aria-label={es ? 'Techo de PVC stretch iluminado en azul' : 'Οροφή από ελαστικό PVC φωτισμένη σε μπλε'}></video>
+          <video src="/video/techo-pvc-2.mp4" poster="/video/techo-pvc-2.jpg" muted loop playsinline autoplay preload="none" aria-label={es ? 'Techo de PVC stretch iluminado en verde y violeta' : 'Οροφή από ελαστικό PVC φωτισμένη σε πράσινο και μωβ'}></video>
+        </div>
+      </div>
+    </section>
+  )}
+  {P.gallery.length > 0 && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">02</span><h2>{kind === 'decor' ? (es ? 'Luminarias montadas' : 'Φωτιστικά στον χώρο τους') : L.gallery}</h2></div>
+        <div class:list={['gal', `gal--${P.gallery.length}`]}>
+          {P.gallery.map((k) => <Photo {...ph(k, lang)} ratio="3 / 4" lang={lang} sizes="(max-width: 900px) 50vw, 25vw" />)}
+        </div>
+      </div>
+    </section>
+  )}
+  {kind === 'decor' && (
+    <section class="section section--tight">
+      <div class="wrap lum">
+        <div class="lum__head"><h2>{es ? 'Luminarias con refrigeración' : 'Φωτιστικά με ψύξη'}</h2><p class="lead sub">{es ? 'Para las horas de más calor: luz y refrigeración por agua nebulizada integradas en la estructura de bambú. Una niebla de microgotas que se evapora en el aire y refresca el ambiente. También se pueden instalar dentro de nuestras tiendas beduinas.' : 'Για τις πιο ζεστές ώρες: φως και ψύξη με νεφελοποιημένο νερό ενσωματωμένα στην κατασκευή από μπαμπού. Μια λεπτή ομίχλη από μικροσταγόνες που εξατμίζεται στον αέρα και δροσίζει τον χώρο. Μπορούν να τοποθετηθούν και μέσα στις βεδουίνικες σκηνές μας.'}</p></div>
+        <figure><Photo {...ph('ventilacion', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminarias con refrigeración' : 'Φωτιστικά με ψύξη'}</figcaption></figure>
+        <figure><Photo {...ph('luminariaDiseno', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Nuevo modelo con pantallas de fibra natural · imagen de presentación' : 'Νέο μοντέλο με καπέλα από φυσική ίνα · εικόνα παρουσίασης'}</figcaption></figure>
+      </div>
+    </section>
+  )}
+  {kind === 'decor' && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono"></span><div><h2>{es ? 'Lámparas decorativas' : 'Διακοσμητικά φωτιστικά'}</h2><p class="lead sub">{es ? 'Para completar el ambiente cuando el espacio lo pide.' : 'Για να ολοκληρωθεί η ατμόσφαιρα όταν το ζητά ο χώρος.'}</p></div></div>
+        <div class="lam">{(['lampSalon', 'lampFlores', 'lampVertical', 'lampDetalle'] as const).map((k) => <Photo {...ph(k, lang)} ratio="1 / 1" lang={lang} sizes="(max-width: 700px) 50vw, 25vw" />)}</div>
+      </div>
+    </section>
+  )}
+  {d.pending && <div class="wrap pend"><Pending text={d.pending} /></div>}
+
+  <InlineCta lang={lang} text={L.icta} button={L.ictaBtn} topic={d.waTopic} product={d.formValue} />
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div>
+        <div class="sec-head sec-head--stack"><span class="mono">0{3 + off}</span><h2>{L.modes}</h2></div>
+        <div class="modes">
+          <div>
+            <h3>{L.buy}</h3>
+            <p>{d.buyText}</p>
+            <a class="btn" href={quoteUrl(lang, d.formValue, L.buyMode)}>{L.buyBtn}</a>
+          </div>
+          <div>
+            <h3>{L.hire}</h3>
+            <p>{d.hireText}</p>
+            <a class="btn btn--ghost" href={quoteUrl(lang, d.formValue, L.hireMode)}>{L.hireBtn}</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head sec-head--stack"><span class="mono">0{4 + off}</span><h2>{d.factsTitle}</h2></div>
+        <ul class="facts">{d.facts.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">0{5 + off}</span><h2>{L.projects}</h2></div>
+        <div class="grid-3">{related.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+        <p class="more"><a class="link-arrow" href={url('projects', lang)}>{L.allProjects} →</a></p>
+      </div>
+    </section>
+  )}
+
+  <CtaBand lang={lang} title={d.ctaTitle} text={d.ctaText} topic={d.waTopic} product={d.formValue} />
+</Base>
+
+<style>
+  .ph-full__img :global(.photo) { aspect-ratio: auto !important; height: min(70vh, 50vw); }
+  .ph-full__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); padding-top: var(--s4); padding-bottom: var(--s4); align-items: end; }
+  .ph-full__side { display: grid; gap: var(--s3); }
+  .ph-split { padding: var(--s4) 0 var(--s4); }
+  .ph-split__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--s5); align-items: end; }
+  .ph-split__text { display: grid; gap: var(--s3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 900px) {
+    .ph-full__img :global(.photo) { height: 62vw; }
+    .ph-full__grid, .ph-split__grid { grid-template-columns: 1fr; gap: var(--s3); }
+  }
+  .conn { background: var(--negro); color: var(--hueso); padding: var(--s6) 0; }
+  .conn .mono { color: #a6b37f; }
+  .conn__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: center; }
+  .conn__text { display: grid; gap: var(--s3); justify-items: start; }
+  .conn__text p:not(.mono) { color: var(--piedra); font-size: 18px; }
+  .conn__text ul { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid #3a3a37; }
+  .conn__text li { padding: 12px 0 12px 24px; border-bottom: 1px solid #3a3a37; position: relative; }
+  .conn__text li::before { content: ''; position: absolute; left: 0; top: 23px; width: 12px; height: 1px; background: #a6b37f; }
+  .btn--light { background: var(--hueso); color: var(--negro); border-color: var(--hueso); }
+  .btn--light:hover { background: #a6b37f; border-color: #a6b37f; color: var(--negro); }
+  .conn__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .conn__imgs :global(.wide) { grid-column: span 2; }
+  @media (max-width: 900px) { .conn__grid { grid-template-columns: 1fr; } }
+  .sol { background: #f1f0eb; }
+  .sol__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .sol__group { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 10px; align-content: start; }
+  .sol__group h3 { font-size: 20px; margin-top: 8px; }
+  .sol__group p:not(.mono) { color: var(--texto-2); font-size: 16px; }
+  .sol__cta { margin-top: var(--s4); }
+  @media (max-width: 900px) { .sol__grid { grid-template-columns: 1fr; } }
+  .intro__grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--s5); }
+  .intro__body { display: grid; gap: var(--s2); font-size: 19px; color: var(--texto-2); }
+  @media (max-width: 900px) { .intro__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .uses li { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 10px; align-content: start; }
+  .uses h3 { font-size: 19px; }
+  .uses p { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 1000px) { .uses { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .uses { grid-template-columns: 1fr; } }
+  .gal { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+  .gal--3 { grid-template-columns: repeat(3, 1fr); }
+  .gal--4 > :global(:first-child) { grid-row: span 1; }
+  @media (max-width: 900px) { .gal, .gal--3 { grid-template-columns: 1fr 1fr; } }
+  .modular { background: #fff; }
+  .sub { margin-top: var(--s2); max-width: 760px; }
+  .mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .mod-grid figure { margin: 0; display: grid; gap: 8px; }
+  .mod-grid :global(.photo) { background: #fff; }
+  .mod-grid :global(img) { object-fit: contain !important; }
+  .mod-note { margin-top: var(--s2); font-size: 14px; color: var(--texto-3); }
+  @media (max-width: 900px) { .mod-grid { grid-template-columns: 1fr; } }
+  .gal--6 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .gal--6 { grid-template-columns: 1fr 1fr; } }
+  .pend { margin-top: var(--s3); }
+  .sec-head--stack { grid-template-columns: 1fr; gap: var(--s1); margin-bottom: var(--s3); }
+  .modes { display: grid; gap: var(--s3); }
+  .modes > div { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 12px; justify-items: start; }
+  .modes p { color: var(--texto-2); }
+  .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--negro); }
+  .facts li { padding: 14px 0 14px 28px; border-bottom: 1px solid var(--linea); position: relative; }
+  .facts li::before { content: ''; position: absolute; left: 0; top: 24px; width: 12px; height: 1px; background: var(--bambu); }
+  .tel { margin-top: var(--s3); color: var(--texto-2); }
+  .tel a { color: var(--negro); }
+  .more { margin-top: var(--s4); }
+  .intro__fig { margin: var(--s3) 0 0; display: grid; gap: 8px; }
+  .intro__fig figcaption { color: var(--texto-2); font-size: 12px; }
+  .mod-cta { margin-top: var(--s3); }
+  .sol__group .cap { font-size: 11px; color: var(--texto-2); margin-top: -4px; }
+  .lum__head { grid-column: 1 / -1; }
+  .lam { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+  @media (max-width: 700px) { .lam { grid-template-columns: 1fr 1fr; } }
+  .vids { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .vids video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111; display: block; }
+  @media (max-width: 700px) { .vids { grid-template-columns: 1fr; } }
+  .lum { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+  .lum figure { margin: 0; display: grid; gap: 8px; }
+  .lum figcaption { font-size: 12px; color: var(--texto-2); }
+  @media (max-width: 700px) { .lum { grid-template-columns: 1fr; } }
+  .steps { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .steps li { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 8px; align-content: start; }
+  .steps h3 { font-size: 19px; }
+  .steps p { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 1000px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .pvc { background: #f1f0eb; padding: var(--s6) 0; }
+  .pvc__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .pvc__list li { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 8px; align-content: start; }
+  .pvc__list h3 { font-size: 20px; }
+  .pvc__list p { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 900px) { .pvc__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .pvc__list { grid-template-columns: 1fr; } }
+  .heat { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s4); align-items: center; margin-top: var(--s5); }
+  .heat__text { display: grid; gap: var(--s2); justify-items: start; }
+  .heat__text h3 { font-size: clamp(24px, 3vw, 34px); }
+  .heat__text p:not(.mono) { color: var(--texto-2); font-size: 17px; }
+  @media (max-width: 900px) { .heat { grid-template-columns: 1fr; } }
+  .big__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .big__grid figure { margin: 0; display: grid; gap: 6px; background: #fff; }
+  .big__grid figcaption { font-size: 11px; color: var(--texto-2); padding: 0 8px 6px; }
+  @media (max-width: 700px) { .big__grid { grid-template-columns: 1fr; } }
+</style>

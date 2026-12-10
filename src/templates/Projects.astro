@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Pending from '../components/Pending.astro';
+import YouTube from '../components/YouTube.astro';
+import { url, ui, productKeys, type Lang } from '../i18n/site';
+import { projects } from '../i18n/projects';
+import { products } from '../i18n/products';
+import { videos } from '../i18n/videos';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const preview = import.meta.env.PUBLIC_PREVIEW !== 'false';
+const t = ui[lang];
+const groups = productKeys
+  .map((k) => ({ k, label: t.productNav.find(([key]) => key === k)![1], items: projects.filter((p) => p.category === k) }))
+  .filter((g) => g.items.length);
+---
+<Base lang={lang} page="projects"
+  title={es ? 'Proyectos: montajes reales de Stretch' : 'Έργα: πραγματικές εγκαταστάσεις της Stretch'}
+  description={es ? 'Montajes reales de Stretch: tiendas beduinas, sistemas modulares de bambú, decoración a gran escala y luminarias en terrazas, plazas, calles y festivales.' : 'Πραγματικές εγκαταστάσεις της Stretch: βεδουίνικες σκηνές, αρθρωτά συστήματα μπαμπού, διακόσμηση μεγάλης κλίμακας και φωτιστικά σε βεράντες, πλατείες, δρόμους και φεστιβάλ.'}
+  waTopic={es ? 'un proyecto parecido a los de la web' : 'ένα έργο σαν αυτά της ιστοσελίδας'}
+  crumbs={[[es ? 'Proyectos' : 'Έργα', url('projects', lang)]]}>
+  <section class="p-head">
+    <div class="wrap">
+      <h1>{es ? 'Proyectos' : 'Έργα'}</h1>
+      <p class="lead">{es ? 'Montajes reales hechos por nuestro equipo. Cada ficha reúne las fotos de una misma instalación y explica qué se usó.' : 'Πραγματικές εγκαταστάσεις από τη δική μας ομάδα. Κάθε σελίδα συγκεντρώνει τις φωτογραφίες μίας εγκατάστασης και εξηγεί τι χρησιμοποιήθηκε.'}</p>
+      <nav class="filter" aria-label={es ? 'Categorías' : 'Κατηγορίες'}>
+        {groups.map((g) => <a href={`#${g.k}`}>{g.label} <span class="mono">{g.items.length}</span></a>)}
+      </nav>
+    </div>
+  </section>
+
+  {groups.map((g, i) => (
+    <section class="section section--tight" id={g.k}>
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">0{i + 1}</span><div><h2>{g.label}</h2><p class="sub"><a class="link-arrow" href={url(g.k, lang)}>{es ? 'Ver la solución' : 'Δείτε τη λύση'} →</a></p></div></div>
+        <div class="grid-3">{g.items.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+      </div>
+    </section>
+  ))}
+
+  {(videos.length > 0 || preview) && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">{es ? 'Vídeo' : 'Βίντεο'}</span><h2>{es ? 'Vídeos' : 'Βίντεο'}</h2></div>
+        {videos.length > 0
+          ? <div class="grid-2">{videos.map((v) => <YouTube id={v.id} title={v[lang]} lang={lang} />)}</div>
+          : <Pending text={es ? 'Vídeos de montajes: subirlos al canal de YouTube de Stretch y pasar los enlaces. Esta sección no aparece en la web publicada mientras no haya vídeos.' : 'Βίντεο εγκαταστάσεων: ανεβάστε τα στο κανάλι YouTube της Stretch και στείλτε τους συνδέσμους. Αυτή η ενότητα δεν εμφανίζεται στη δημοσιευμένη ιστοσελίδα μέχρι να υπάρχουν βίντεο.'} />}
+      </div>
+    </section>
+  )}
+  {preview && <div class="wrap"><Pending text={es ? 'Para completar las fichas: lugar, fecha, tipo de evento y permiso de cada cliente.' : 'Για να ολοκληρωθούν οι σελίδες των έργων: τοποθεσία, ημερομηνία, είδος εκδήλωσης και άδεια κάθε πελάτη.'} /></div>}
+
+  <CtaBand lang={lang}
+    title={es ? 'Quieres algo parecido' : 'Θέλετε κάτι παρόμοιο'}
+    text={es ? 'Dinos qué proyecto te ha gustado y cómo es tu espacio. Te proponemos una instalación adaptada.' : 'Πείτε μας ποιο έργο σας τράβηξε την προσοχή και πώς είναι ο χώρος σας. Θα σας προτείνουμε μια εγκατάσταση στα μέτρα του.'}
+    topic={es ? 'un proyecto parecido a los de la web' : 'ένα έργο σαν αυτά της ιστοσελίδας'}
+    button={es ? 'Solicitar presupuesto' : 'Ζητήστε προσφορά'} />
+</Base>
+
+<style>
+  .p-head { padding: var(--s4) 0 var(--s4); }
+  .p-head .wrap { display: grid; gap: var(--s3); }
+  .filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s1); }
+  .filter a { text-decoration: none; border: 1px solid var(--linea); padding: 8px 14px; font-size: 15px; }
+  .filter a:hover { border-color: var(--negro); }
+  .filter .mono { margin-left: 6px; }
+  .sub { margin-top: var(--s2); }
+</style>

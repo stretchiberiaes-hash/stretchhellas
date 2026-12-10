@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { url, quoteUrl, waLink, ui, type Lang } from '../i18n/site';
+import { ph } from '../i18n/photos';
+import { products } from '../i18n/products';
+import { projects } from '../i18n/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = ui[lang];
+const lines = (['lycra', 'decor'] as const).map((k) => ({ k, p: products[k], d: products[k][lang] }));
+const related = projects.filter((p) => p.products.includes('lycra') || p.products.includes('decor')).slice(0, 3);
+const c = es ? {
+  title: 'Decoración para eventos: textil tensado y luminarias',
+  description: 'Decoración de Stretch para eventos, fiestas, hostelería y espacios públicos: lycra stretch tensada que da sombra y decora, y luminarias decorativas.',
+  h1: 'Decoración',
+  lead: 'Dos líneas propias para que un espacio se vea y se viva mejor: el textil tensado, que da sombra y decora a la vez, y las luminarias. Se piden por separado o junto con una estructura de bambú.',
+  see: 'Ver',
+  also: 'Para completar el espacio también trabajamos con mobiliario de palés y alfombras.',
+  ctaTitle: 'Hablemos de tu evento',
+  ctaText: 'Cuéntanos el espacio y el ambiente que buscas. Te proponemos la decoración y el presupuesto.',
+} : {
+  title: 'Διακόσμηση εκδηλώσεων: τεντωμένο ύφασμα και φωτιστικά',
+  description: 'Διακόσμηση Stretch για εκδηλώσεις, πανηγύρια, εστίαση και δημόσιους χώρους: τεντωμένη ελαστική λύκρα που σκιάζει και διακοσμεί, και φωτιστικά.',
+  h1: 'Διακόσμηση',
+  lead: 'Δύο δικές μας σειρές για να δείχνει και να λειτουργεί καλύτερα ένας χώρος: το τεντωμένο ύφασμα, που σκιάζει και διακοσμεί μαζί, και τα φωτιστικά. Παραγγείλτε τα μόνα τους ή μαζί με μια κατασκευή από μπαμπού.',
+  see: 'Δείτε',
+  also: 'Για να ολοκληρωθεί ο χώρος προσφέρουμε επίσης έπιπλα από παλέτες και χαλιά.',
+  ctaTitle: 'Ας μιλήσουμε για την εκδήλωσή σας',
+  ctaText: 'Πείτε μας για τον χώρο και την ατμόσφαιρα που θέλετε. Θα σας προτείνουμε τη διακόσμηση και μια προσφορά.',
+};
+---
+<Base lang={lang} page="decoration" title={c.title} description={c.description} waTopic={es ? 'decoración' : 'διακόσμηση'} crumbs={[[c.h1, url('decoration', lang)]]}>
+  <section class="d-head">
+    <div class="wrap">
+      <p class="mono">Stretch</p>
+      <h1>{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </section>
+
+  {lines.map(({ k, p, d }, i) => (
+    <section class:list={['d-line', { 'd-line--rev': i % 2 === 1 }]}>
+      <div class="wrap d-line__grid">
+        {p.hero ? <a class="d-line__img" href={url(k, lang)}><Photo {...ph(p.hero, lang)} ratio="4 / 3" lang={lang} eager={i === 0} sizes="(max-width: 900px) 100vw, 55vw" /></a> : <div />}
+        <div class="d-line__text">
+          <p class="mono">0{i + 1}</p>
+          <h2><a href={url(k, lang)}>{d.h1}</a></h2>
+          <p>{d.lead}</p>
+          {p.gallery.length > 0 && <div class="d-line__thumbs">
+            {p.gallery.slice(0, 4).map((g) => <Photo {...ph(g, lang)} ratio="1 / 1" lang={lang} sizes="120px" />)}
+          </div>}
+          <div class="actions">
+            <a class="btn" href={url(k, lang)}>{c.see}: {d.h1}</a>
+            <a class="link-arrow" href={quoteUrl(lang, d.formValue)}>{t.cta} →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <div class="wrap"><p class="also">{c.also}</p></div>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">+</span><h2>{es ? 'Proyectos de decoración' : 'Έργα διακόσμησης'}</h2></div>
+        <div class="grid-3">{related.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand lang={lang} title={c.ctaTitle} text={c.ctaText} topic={es ? 'decoración' : 'διακόσμηση'} />
+</Base>
+
+<style>
+  .d-head { padding: var(--s3) 0 var(--s4); }
+  .d-head .wrap { display: grid; gap: var(--s3); }
+  .d-line { padding: var(--s4) 0; border-top: 1px solid var(--linea); }
+  .d-line__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s5); align-items: center; }
+  .d-line--rev .d-line__img { order: 2; }
+  .d-line__text { display: grid; gap: var(--s3); justify-items: start; }
+  .d-line__text h2 a { text-decoration: none; }
+  .d-line__text h2 a:hover { color: var(--bambu); }
+  .d-line__text > p:not(.mono) { color: var(--texto-2); font-size: 18px; }
+  .d-line__thumbs { display: grid; grid-template-columns: repeat(3, 96px); gap: 8px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+  .also { color: var(--texto-2); padding-top: var(--s3); border-top: 1px solid var(--linea); }
+  @media (max-width: 900px) { .d-line__grid { grid-template-columns: 1fr; gap: var(--s3); } .d-line--rev .d-line__img { order: 0; } }
+</style>

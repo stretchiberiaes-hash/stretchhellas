@@ -1,0 +1,249 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import InlineCta from '../components/InlineCta.astro';
+import Pending from '../components/Pending.astro';
+import { url, quoteUrl, waLink, ui, company, productKeys, type Lang } from '../i18n/site';
+import { ph } from '../i18n/photos';
+import { products } from '../i18n/products';
+import poster3d from '../assets/fotos/diseno-3d-poster.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props { lang: Lang; kind: 'sale' | 'hire' }
+const { lang, kind } = Astro.props;
+const t = ui[lang];
+const es = lang === 'es';
+const poster = await getImage({ src: poster3d, width: 848, format: 'webp' });
+
+const d = {
+  sale: {
+    es: {
+      title: 'Fabricación y venta de tiendas beduinas y bambú',
+      description: 'Fabricamos a medida tiendas beduinas Stretch de PVC elástico, estructuras de bambú y lycras para hostelería, espacios de eventos y empresas de alquiler.',
+      eyebrow: 'Fabricación y venta',
+      h1: 'Fabricación a medida y venta',
+      lead: 'Fabricamos tiendas beduinas Stretch de PVC elástico, estructuras de bambú y lycras para quien quiere tenerlas en propiedad: hostelería, espacios de eventos, ayuntamientos o empresas de alquiler. Cada pedido se hace a medida.',
+      hero: 'pabellon2', mode: 'Compra', topic: 'comprar una estructura',
+      whatTitle: 'Qué puedes comprar',
+      customTitle: 'Proyectos a medida',
+      custom: [
+        'Si lo que necesitas no está en ninguna de nuestras líneas, lo diseñamos. Partimos de las medidas, del uso y de la idea que tengas, y preparamos la estructura en 3D antes de fabricarla.',
+        'Así puedes ver la propuesta antes de empezar y ajustar lo que haga falta.',
+      ],
+      videoCaption: 'Diseño en 3D de una cubierta de PVC stretch antes de fabricarla.',
+      stepsTitle: 'Cómo trabajamos',
+      steps: [
+        ['Nos cuentas el proyecto', 'Lugar, uso, medidas aproximadas y fotos del espacio si las tienes.'],
+        ['Diseño y presupuesto', 'Te enviamos la propuesta con el precio y el plazo de fabricación.'],
+        ['Fabricación', 'Fabricamos en Braga lo que hayamos acordado.'],
+        ['Montaje', 'Nuestro equipo lo monta en el lugar.'],
+      ],
+      needTitle: 'Qué necesitamos saber',
+      need: ['Qué quieres cubrir y para qué uso', 'Medidas o superficie aproximada', 'Dónde se va a instalar', 'Colores o acabados que te interesan'],
+      pending: 'Catálogo en castellano descargable (está en Canva; falta exportar una versión ligera para la web).',
+      ctaTitle: 'Pide un presupuesto de fabricación',
+      ctaText: 'Te contestamos con la propuesta, el precio y el plazo.',
+      ctaBtn: 'Presupuesto de compra',
+    },
+    en: {
+      title: 'Πώληση βεδουίνικων σκηνών και κατασκευών από μπαμπού',
+      description: 'Κατασκευάζουμε κατά παραγγελία βεδουίνικες σκηνές Stretch από ελαστικό PVC, κατασκευές από μπαμπού και λύκρα, για εστίαση, χώρους εκδηλώσεων και εταιρείες ενοικίασης.',
+      eyebrow: 'Κατασκευή και πώληση',
+      h1: 'Κατασκευή κατά παραγγελία και πώληση',
+      lead: 'Κατασκευάζουμε βεδουίνικες σκηνές Stretch από ελαστικό PVC, κατασκευές από μπαμπού και λύκρα για όποιον θέλει να τις έχει δικές του: εστίαση, χώροι εκδηλώσεων, δήμοι ή εταιρείες ενοικίασης. Κάθε παραγγελία γίνεται στα μέτρα σας.',
+      hero: 'pabellon2', mode: 'Αγορά', topic: 'αγορά μιας κατασκευής',
+      whatTitle: 'Τι μπορείτε να αγοράσετε',
+      customTitle: 'Έργα κατά παραγγελία',
+      custom: [
+        'Αν αυτό που χρειάζεστε δεν ταιριάζει σε καμία από τις σειρές μας, το σχεδιάζουμε. Ξεκινάμε από τις διαστάσεις, τη χρήση και την ιδέα σας, και σχεδιάζουμε την κατασκευή σε 3D πριν την κατασκευάσουμε.',
+        'Έτσι βλέπετε την πρόταση πριν ξεκινήσουμε και προσαρμόζουμε ό,τι χρειάζεται.',
+      ],
+      videoCaption: 'Σχέδιο 3D στέγαστρου από ελαστικό PVC πριν από την κατασκευή.',
+      stepsTitle: 'Πώς δουλεύουμε',
+      steps: [
+        ['Πείτε μας για το έργο', 'Χώρος, χρήση, κατά προσέγγιση διαστάσεις και φωτογραφίες του χώρου αν έχετε.'],
+        ['Σχεδιασμός και προσφορά', 'Σας στέλνουμε την πρόταση με την τιμή και τον χρόνο κατασκευής.'],
+        ['Κατασκευή', 'Κατασκευάζουμε ό,τι έχουμε συμφωνήσει στο εργοστάσιό μας στη Μπράγκα.'],
+        ['Τοποθέτηση', 'Η ομάδα μας το στήνει στον χώρο.'],
+      ],
+      needTitle: 'Τι πρέπει να ξέρουμε',
+      need: ['Τι θέλετε να καλύψετε και πώς θα χρησιμοποιηθεί', 'Κατά προσέγγιση διαστάσεις ή επιφάνεια', 'Πού θα τοποθετηθεί', 'Χρώματα ή φινιρίσματα που σας ενδιαφέρουν'],
+      pending: 'Κατάλογος για λήψη (η ελληνική έκδοση πρέπει ακόμα να ετοιμαστεί).',
+      ctaTitle: 'Ζητήστε προσφορά κατασκευής',
+      ctaText: 'Θα σας απαντήσουμε με την πρόταση, την τιμή και τον χρόνο.',
+      ctaBtn: 'Προσφορά αγοράς',
+    },
+  },
+  hire: {
+    es: {
+      title: 'Alquiler de tiendas beduinas y bambú para eventos',
+      description: 'Alquiler de tiendas beduinas Stretch, estructuras de bambú, lycras, iluminación y mobiliario para bodas, festivales y eventos de empresa.',
+      eyebrow: 'Alquiler',
+      h1: 'Alquiler para eventos',
+      lead: 'Tiendas beduinas Stretch, estructuras de bambú, lycras, iluminación y mobiliario para un evento con fecha y lugar. Cada montaje es distinto, así que lo que incluye el alquiler te lo detallamos en el presupuesto.',
+      hero: 'cuboMar', mode: 'Alquiler', topic: 'alquilar para un evento',
+      whatTitle: 'Qué puedes alquilar',
+      eventsTitle: 'Para qué eventos',
+      events: [
+        ['Bodas y celebraciones', 'Una zona cubierta para el banquete, el cóctel o la fiesta.'],
+        ['Festivales', 'Escenarios, barras, zonas de sombra y de descanso.'],
+        ['Eventos de empresa', 'Recepciones, presentaciones y zonas lounge.'],
+        ['Ferias y fiestas locales', 'Sombra y decoración para calles y recintos.'],
+      ],
+      needTitle: 'Qué necesitamos saber',
+      need: ['Fecha del evento', 'Lugar y tipo de terreno', 'Número aproximado de personas', 'Tipo de evento'],
+      ctaTitle: 'Consulta disponibilidad',
+      ctaText: 'Dinos la fecha y el lugar y te contestamos con una propuesta.',
+      ctaBtn: 'Consultar disponibilidad',
+    },
+    en: {
+      title: 'Ενοικίαση βεδουίνικων σκηνών και μπαμπού για εκδηλώσεις',
+      description: 'Βεδουίνικες σκηνές Stretch, κατασκευές από μπαμπού, λύκρα, φωτισμός και έπιπλα προς ενοικίαση για γάμους, φεστιβάλ και εταιρικές εκδηλώσεις.',
+      eyebrow: 'Ενοικίαση',
+      h1: 'Ενοικίαση για εκδηλώσεις',
+      lead: 'Βεδουίνικες σκηνές Stretch, κατασκευές από μπαμπού, λύκρα, φωτισμός και έπιπλα για μια εκδήλωση με ημερομηνία και χώρο. Κάθε στήσιμο είναι διαφορετικό, γι\' αυτό αναφέρουμε στην προσφορά σας τι ακριβώς περιλαμβάνει η ενοικίαση.',
+      hero: 'cuboMar', mode: 'Ενοικίαση', topic: 'ενοικίαση για μια εκδήλωση',
+      whatTitle: 'Τι μπορείτε να ενοικιάσετε',
+      eventsTitle: 'Ποιες εκδηλώσεις',
+      events: [
+        ['Γάμοι και γιορτές', 'Ένας σκεπαστός χώρος για το δείπνο, το κοκτέιλ ή το πάρτι.'],
+        ['Φεστιβάλ', 'Σκηνές, μπαρ, σκιά και χώροι χαλάρωσης.'],
+        ['Εταιρικές εκδηλώσεις', 'Δεξιώσεις, παρουσιάσεις και χώροι lounge.'],
+        ['Εκθέσεις και τοπικά πανηγύρια', 'Σκιά και διακόσμηση για δρόμους και χώρους.'],
+      ],
+      needTitle: 'Τι πρέπει να ξέρουμε',
+      need: ['Ημερομηνία εκδήλωσης', 'Χώρος και είδος εδάφους', 'Κατά προσέγγιση αριθμός καλεσμένων', 'Είδος εκδήλωσης'],
+      ctaTitle: 'Ρωτήστε για διαθεσιμότητα',
+      ctaText: 'Πείτε μας την ημερομηνία και τον χώρο και θα σας απαντήσουμε με μια πρόταση.',
+      ctaBtn: 'Ρωτήστε για διαθεσιμότητα',
+    },
+  },
+}[kind][lang] as any;
+---
+<Base lang={lang} page={kind} title={d.title} description={d.description} waTopic={d.topic} crumbs={[[d.h1, url(kind, lang)]]}>
+  <section class="s-hero">
+    <div class="wrap s-hero__grid">
+      <div class="s-hero__text">
+        <p class="mono">{d.eyebrow}</p>
+        <h1>{d.h1}</h1>
+        <p class="lead">{d.lead}</p>
+        <div class="actions">
+          <a class="btn" href={quoteUrl(lang, undefined, d.mode)}>{d.ctaBtn}</a>
+          <a class="btn btn--ghost" href={waLink(lang, d.topic)} target="_blank" rel="noopener">{t.whatsapp}</a>
+        </div>
+      </div>
+      <Photo {...ph(d.hero, lang)} ratio="4 / 3" lang={lang} eager />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><span class="mono">01</span><h2>{d.whatTitle}</h2></div>
+      <ul class="what">
+        {productKeys.map((k) => {
+          const p = products[k];
+          return (
+            <li>
+              {p.hero && <a class="what__img" href={url(k, lang)}><Photo {...ph(p.hero, lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 25vw" /></a>}
+              <h3><a href={url(k, lang)}>{p[lang].h1}</a></h3>
+              <p>{kind === 'sale' ? p[lang].buyText : p[lang].hireText}</p>
+              <a class="link-arrow" href={quoteUrl(lang, p[lang].formValue, d.mode)}>{d.ctaBtn} →</a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  {kind === 'sale' && (
+    <section class="section custom">
+      <div class="wrap custom__grid">
+        <div class="custom__text">
+          <p class="mono">02</p>
+          <h2>{d.customTitle}</h2>
+          {d.custom.map((p: string) => <p class="body">{p}</p>)}
+          <a class="btn" href={quoteUrl(lang, es ? 'Proyecto a medida' : 'Έργο κατά παραγγελία', d.mode)}>{es ? 'Diseñemos tu instalación' : 'Ας σχεδιάσουμε την εγκατάστασή σας'}</a>
+        </div>
+        <figure class="video">
+          <video controls muted playsinline preload="none" poster={poster.src} width="848" height="478">
+            <source src="/video/diseno-3d-cubierta.mp4" type="video/mp4" />
+          </video>
+          <figcaption>{d.videoCaption}</figcaption>
+        </figure>
+      </div>
+    </section>
+  )}
+
+  {kind === 'hire' && (
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="mono">02</span><h2>{d.eventsTitle}</h2></div>
+        <ol class="steps">
+          {d.events.map(([h, p]: string[], i: number) => <li><span class="mono">0{i + 1}</span><h3>{h}</h3><p>{p}</p></li>)}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <InlineCta lang={lang} text={es ? 'Si ya tienes fecha o medidas, el formulario es la vía más rápida.' : 'Αν έχετε ήδη ημερομηνία ή διαστάσεις, η φόρμα είναι ο πιο γρήγορος τρόπος.'} button={d.ctaBtn} topic={d.topic} mode={d.mode} />
+
+  <section class="section">
+    <div class="wrap grid-2">
+      {kind === 'sale' ? (
+        <div>
+          <p class="mono">03</p>
+          <h2 class="h">{d.stepsTitle}</h2>
+          <ol class="need">{d.steps.map(([h, p]: string[]) => <li><div><strong>{h}</strong><span>{p}</span></div></li>)}</ol>
+        </div>
+      ) : (
+        <div class="hire-img"><Photo {...ph('velaAzul', lang)} ratio="4 / 3" lang={lang} /></div>
+      )}
+      <div>
+        <p class="mono">{kind === 'sale' ? '04' : '03'}</p>
+        <h2 class="h">{d.needTitle}</h2>
+        <ol class="need">{d.need.map((n: string) => <li><div><span class="plain">{n}</span></div></li>)}</ol>
+      </div>
+    </div>
+    {d.pending && <div class="wrap" style="margin-top: var(--s4)"><Pending text={d.pending} /></div>}
+  </section>
+
+  <CtaBand lang={lang} title={d.ctaTitle} text={d.ctaText} topic={d.topic} mode={d.mode} button={d.ctaBtn} />
+</Base>
+
+<style>
+  .s-hero { padding: var(--s4) 0 var(--s5); }
+  .s-hero__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--s5); align-items: end; }
+  .s-hero__text { display: grid; gap: var(--s3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 900px) { .s-hero__grid { grid-template-columns: 1fr; gap: var(--s3); } }
+  .what { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .what li { display: grid; gap: 10px; align-content: start; }
+  .what h3 { font-size: 20px; margin-top: 4px; }
+  .what h3 a { text-decoration: none; }
+  .what h3 a:hover { color: var(--bambu); }
+  .what p { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 1000px) { .what { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .what { grid-template-columns: 1fr; } }
+  .custom { background: #f1f0eb; }
+  .custom__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--s5); align-items: center; }
+  .custom__text { display: grid; gap: var(--s2); justify-items: start; }
+  .custom__text h2 { margin-bottom: var(--s1); }
+  .body { color: var(--texto-2); font-size: 18px; }
+  .video { margin: 0; display: grid; gap: 8px; }
+  .video video { width: 100%; height: auto; background: var(--negro); display: block; }
+  .video figcaption { font-size: 14px; color: var(--texto-3); }
+  @media (max-width: 900px) { .custom__grid { grid-template-columns: 1fr; } }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+  .steps li { border-top: 1px solid var(--negro); padding-top: var(--s2); display: grid; gap: 10px; align-content: start; }
+  .steps p { color: var(--texto-2); font-size: 15px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .h { margin: 8px 0 var(--s3); }
+  .need { margin: 0; padding: 0; list-style: none; counter-reset: n; border-top: 1px solid var(--negro); }
+  .need li { counter-increment: n; padding: 16px 0; border-bottom: 1px solid var(--linea); display: grid; grid-template-columns: 48px 1fr; }
+  .need li::before { content: '0' counter(n); font-family: var(--f-mono); font-size: 12px; color: var(--bambu); padding-top: 4px; }
+  .need strong { font-weight: 500; display: block; }
+  .need span:not(.plain) { color: var(--texto-2); font-size: 15px; }
+  .tel { margin-top: var(--s3); color: var(--texto-2); }
+  .tel a { color: var(--negro); }
+</style>

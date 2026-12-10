@@ -1,0 +1,25 @@
+---
+// Franja de datos: etiqueta en mono + valor. Solo datos confirmados.
+interface Props { items: { label: string; value: string }[] }
+const { items } = Astro.props;
+---
+<dl class="strip" style={`--n:${items.length}`}>
+  {items.map((it) => (
+    <div>
+      <dt class="mono">{it.label}</dt>
+      <dd>{it.value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .strip { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); margin: 0; }
+  .strip > div { padding: 14px 16px 14px 0; }
+  .strip > div + div { border-left: 1px solid var(--linea); padding-left: 16px; }
+  dd { margin: 4px 0 0; font-size: 17px; }
+  @media (max-width: 720px) {
+    .strip { grid-template-columns: 1fr 1fr; }
+    .strip > div:nth-child(odd) { border-left: 0 !important; padding-left: 0 !important; }
+    .strip > div:nth-child(n + 3) { border-top: 1px solid var(--linea); }
+  }
+</style>
