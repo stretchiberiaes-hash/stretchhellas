@@ -224,12 +224,12 @@ const serviceSchema = {
             <Photo {...ph('lona2', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" />
           </div>
           <div class="sol__group" id="climatizacion">
-            <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
+            <Photo {...ph('luminariaDiseno', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
+            <p class="mono cap">{es ? 'Nuevo modelo con pantallas de fibra natural' : 'Νέο μοντέλο με καπέλα από φυσική ίνα'}</p>
             <p class="mono">{es ? 'Climatización' : 'Κλιματισμός'}</p>
             <h3>{es ? 'Luminarias con sistema de refrigeración' : 'Φωτιστικά με σύστημα ψύξης'}</h3>
             <p>{es ? 'Estructuras de bambú con ventilación y refrigeración por agua nebulizada integradas, y luz para cuando cae el sol. Refrescan las zonas de estar de terrazas y eventos al aire libre.' : 'Κατασκευές από μπαμπού με ενσωματωμένο αερισμό και ψύξη με νεφελοποιημένο νερό, και φως για μετά τη δύση. Δροσίζουν τους χώρους παραμονής σε βεράντες και υπαίθριες εκδηλώσεις.'}</p>
-            <Photo {...ph('luminariaDiseno', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
-            <p class="mono cap">{es ? 'Nuevo modelo con pantallas de fibra natural' : 'Νέο μοντέλο με καπέλα από φυσική ίνα'}</p>
+            <Photo {...ph('ventilacion', lang)} ratio="4 / 3" lang={lang} sizes="(max-width: 900px) 100vw, 30vw" position="center 30%" />
             <a class="link-arrow" href={url('decor', lang)}>{es ? 'Ver luminarias' : 'Δείτε τα φωτιστικά'} →</a>
           </div>
         </div>
@@ -287,8 +287,8 @@ const serviceSchema = {
     <section class="section section--tight">
       <div class="wrap lum">
         <div class="lum__head"><h2>{es ? 'Luminarias con refrigeración' : 'Φωτιστικά με ψύξη'}</h2><p class="lead sub">{es ? 'Para las horas de más calor: luz y refrigeración por agua nebulizada integradas en la estructura de bambú. Una niebla de microgotas que se evapora en el aire y refresca el ambiente. También se pueden instalar dentro de nuestras tiendas beduinas.' : 'Για τις πιο ζεστές ώρες: φως και ψύξη με νεφελοποιημένο νερό ενσωματωμένα στην κατασκευή από μπαμπού. Μια λεπτή ομίχλη από μικροσταγόνες που εξατμίζεται στον αέρα και δροσίζει τον χώρο. Μπορούν να τοποθετηθούν και μέσα στις βεδουίνικες σκηνές μας.'}</p></div>
-        <figure><Photo {...ph('ventilacion', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminarias con refrigeración' : 'Φωτιστικά με ψύξη'}</figcaption></figure>
         <figure><Photo {...ph('luminariaDiseno', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Nuevo modelo con pantallas de fibra natural · imagen de presentación' : 'Νέο μοντέλο με καπέλα από φυσική ίνα · εικόνα παρουσίασης'}</figcaption></figure>
+        <figure><Photo {...ph('ventilacion', lang)} ratio="4 / 5" lang={lang} sizes="(max-width: 900px) 100vw, 45vw" /><figcaption class="mono">{es ? 'Luminarias con refrigeración' : 'Φωτιστικά με ψύξη'}</figcaption></figure>
       </div>
     </section>
   )}
