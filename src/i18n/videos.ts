@@ -1,5 +1,5 @@
-// Vídeos de Stretch alojados en YouTube. Para añadir uno, pega aquí el ID
-// del vídeo (lo que va después de "v=" en el enlace) y su título en cada idioma.
-// Se insertan con youtube-nocookie.com, que no deja cookies hasta que se
-// reproduce el vídeo.
-export const videos: { id: string; es: string; en: string }[] = [];
+// Vídeos de Stretch alojados en la propia web (carpeta public/video).
+// Para añadir uno: el archivo .mp4, una imagen de portada .jpg y el título en cada idioma.
+export const videos: { file: string; poster: string; es: string; en: string }[] = [
+  { file: '/video/tiendas-stretch.mp4', poster: '/video/tiendas-stretch.jpg', es: 'Βεδουίνικες σκηνές Stretch', en: 'Βεδουίνικες σκηνές Stretch' },
+];

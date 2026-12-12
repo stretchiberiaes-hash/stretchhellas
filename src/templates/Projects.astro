@@ -29,6 +29,7 @@ const groups = productKeys
       <p class="lead">{es ? 'Montajes reales hechos por nuestro equipo. Cada ficha reúne las fotos de una misma instalación y explica qué se usó.' : 'Πραγματικές εγκαταστάσεις από τη δική μας ομάδα. Κάθε σελίδα συγκεντρώνει τις φωτογραφίες μίας εγκατάστασης και εξηγεί τι χρησιμοποιήθηκε.'}</p>
       <nav class="filter" aria-label={es ? 'Categorías' : 'Κατηγορίες'}>
         {groups.map((g) => <a href={`#${g.k}`}>{g.label}</a>)}
+        {videos.length > 0 && <a href="#videos">Βίντεο</a>}
       </nav>
     </div>
   </section>
@@ -43,11 +44,18 @@ const groups = productKeys
   ))}
 
   {(videos.length > 0 || preview) && (
-    <section class="section section--tight">
+    <section class="section section--tight" id="videos">
       <div class="wrap">
         <div class="sec-head"><span class="mono">{es ? 'Vídeo' : 'Βίντεο'}</span><h2>{es ? 'Vídeos' : 'Βίντεο'}</h2></div>
         {videos.length > 0
-          ? <div class="grid-2">{videos.map((v) => <YouTube id={v.id} title={v[lang]} lang={lang} />)}</div>
+          ? <div class="vids">{videos.map((v) => (
+              <figure class="vid">
+                <video controls playsinline preload="none" poster={v.poster} width="848" height="576" aria-label={v[lang]}>
+                  <source src={v.file} type="video/mp4" />
+                </video>
+                <figcaption class="mono">{v[lang]}</figcaption>
+              </figure>
+            ))}</div>
           : <Pending text={es ? 'Vídeos de montajes: subirlos al canal de YouTube de Stretch y pasar los enlaces. Esta sección no aparece en la web publicada mientras no haya vídeos.' : 'Βίντεο εγκαταστάσεων: ανεβάστε τα στο κανάλι YouTube της Stretch και στείλτε τους συνδέσμους. Αυτή η ενότητα δεν εμφανίζεται στη δημοσιευμένη ιστοσελίδα μέχρι να υπάρχουν βίντεο.'} />}
       </div>
     </section>
@@ -62,6 +70,10 @@ const groups = productKeys
 </Base>
 
 <style>
+  .vids { display: grid; gap: var(--s3); max-width: 900px; }
+  .vid { margin: 0; }
+  .vid video { display: block; width: 100%; height: auto; background: #111; }
+  .vid figcaption { margin-top: 10px; color: var(--muted, #666); }
   .p-head { padding: var(--s4) 0 var(--s4); }
   .p-head .wrap { display: grid; gap: var(--s3); }
   .filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s1); }
