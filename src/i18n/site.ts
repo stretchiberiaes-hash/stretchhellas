@@ -75,18 +75,18 @@ export const ui = {
       ['decor', 'Φωτιστικά'],
     ] as [RouteKey, string][],
     topNav: [
-      ['tents', 'Βεδουίνικες σκηνές'],
-      ['bamboo', 'Αρθρωτό μπαμπού'],
+      ['tents', 'Σκηνές τύπου Bedouin'],
+      ['bamboo', 'Αρθρωτές κατασκευές από μπαμπού'],
     ] as [RouteKey, string][],
     productNav: [
-      ['tents', 'Βεδουίνικες σκηνές Stretch'],
-      ['bamboo', 'Αρθρωτά συστήματα μπαμπού'],
+      ['tents', 'Ελαστικές σκηνές τύπου Bedouin'],
+      ['bamboo', 'Αρθρωτές κατασκευές από μπαμπού'],
       ['lycra', 'Διακόσμηση με τεντωμένο ύφασμα'],
       ['decor', 'Φωτιστικά'],
     ] as [RouteKey, string][],
     nav: [
       ['projects', 'Έργα'],
-      ['about', 'Η Stretch'],
+      ['about', 'Σχετικά με εμάς'],
       ['contact', 'Επικοινωνία'],
     ] as [RouteKey, string][],
     moreNav: [
@@ -95,7 +95,7 @@ export const ui = {
       ['faq', 'Συχνές ερωτήσεις'],
     ] as [RouteKey, string][],
     more: 'Περισσότερα',
-    cta: 'Ζητήστε προσφορά',
+    cta: 'Ζητήστε προσφορά!',
     ctaShort: 'Προσφορά',
     call: 'Κλήση',
     phones: 'Τηλέφωνα',
@@ -115,7 +115,7 @@ export const ui = {
     company: 'Εταιρεία',
     legal: 'Νομικά',
     companyLinks: [
-      ['about', 'Η Stretch'],
+      ['about', 'Σχετικά με εμάς'],
       ['projects', 'Έργα'],
       ['faq', 'Συχνές ερωτήσεις'],
       ['contact', 'Επικοινωνία'],
