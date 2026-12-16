@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // página, porque las URL de ES y EN no comparten slug.
 export default defineConfig({
   // Dominio griego pendiente de comprar: se define con SITE_URL al publicar.
-  site: process.env.SITE_URL || 'https://dominio-griego-pendiente.gr',
+  site: process.env.SITE_URL || 'https://stretchhellas.gr',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],

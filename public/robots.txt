@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://stretchhellas.gr/sitemap-index.xml
