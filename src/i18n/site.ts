@@ -4,14 +4,13 @@
 
 export type Lang = 'es' | 'en';
 
-// Teléfono comercial único (confirmado por Xana el 8 dic 2026): se usa para
-// llamadas y WhatsApp en todas las páginas y en los dos idiomas.
-const PHONE_E164 = '+34697774602';
+// Teléfono de Stretch GR (enviado por Xana el 18 dic 2026): llamadas y WhatsApp en toda la web griega.
+const PHONE_E164 = '+306986845433';
 
 export const company = {
   name: 'Stretch Organic Structures',
   shortName: 'Stretch',
-  phone: '+34 697 774 602',
+  phone: '+30 698 684 5433',
   phoneE164: PHONE_E164,
   phoneHref: `tel:${PHONE_E164}`,
   // Teléfono de Portugal (pedido por Xana el 10 dic 2026). Solo en el pie y en Contacto, debajo del de España.
@@ -99,7 +98,7 @@ export const ui = {
     ctaShort: 'Προσφορά',
     call: 'Κλήση',
     phones: 'Τηλέφωνα',
-    spain: 'Ισπανία',
+    spain: 'Ελλάδα',
     portugal: 'Πορτογαλία',
     menu: 'Μενού',
     other: 'ES',
